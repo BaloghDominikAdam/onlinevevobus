@@ -2,7 +2,7 @@
 :root{--bg:#f5f7fa;--paper:#fff;--ink:#0b1020;--muted:#5b6577;--line:#e3e8ef;
 --accent:#2f54eb;--accent-hi:#1f3fc4;--accent-ink:#fff;--accent-soft:#eef2ff;--bad:#d92d20;
 --amber:#ffb020;--good:#10b981;--rose:#ff6b8b;
---glass:rgba(255,255,255,.68);--glass-b:#e3e8ef;--r:18px;
+--glass:rgba(255,255,255,.72);--glass-b:#e3e8ef;--r:18px;
 --head:"Manrope","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -26,7 +26,7 @@ header.top,main,footer{position:relative;z-index:1}
 
 /* kártya: áttetsző fehér felület, hogy a 3D háttér minden szekcióban szépen átsejlik mögötte */
 .glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(227,232,239,.92);box-shadow:0 1px 2px rgba(11,16,32,.04),0 14px 34px -22px rgba(11,16,32,.18)}
-.spot{transition:border-color .25s,transform .3s}.spot:hover{border-color:var(--accent)}
+.spot{transition:border-color .25s,transform .3s,box-shadow .25s}.spot:hover,.spot.is-active{border-color:var(--accent);box-shadow:0 18px 38px -20px rgba(47,84,235,.28)}
 
 .top{position:sticky;top:12px;z-index:50;margin-top:12px}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 1.2rem;border-radius:16px}
@@ -71,7 +71,7 @@ nav a:not(.btn):hover{color:var(--ink)}nav a:not(.btn):hover::after{transform:sc
 .tag .pin{display:block;width:1.5px;height:28px;background:linear-gradient(to bottom,var(--ink),transparent);margin-top:4px;translate:var(--ax,0px) 0;opacity:.45}
 .tag-pot .pin{background:linear-gradient(to bottom,var(--accent),transparent);opacity:.85}
 
-/* Jobb alsó "Görgess lejjebb" gomb vastagabb, teli nyílfejű nyíllal */
+/* Jobb alsó "Görgess lejjebb" gomb */
 .scroll-cue{position:absolute;right:clamp(1.2rem,4vw,3rem);bottom:clamp(1.2rem,3.5vh,2.2rem);z-index:5;display:inline-flex;align-items:center;gap:.7rem;padding:.55rem .65rem .55rem 1.2rem;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 .92rem var(--head);letter-spacing:-.01em;box-shadow:0 12px 28px -14px rgba(11,16,32,.28);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease;animation:in .9s .9s cubic-bezier(.2,.7,.2,1) both}
 .scroll-cue:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);box-shadow:0 16px 32px -12px rgba(47,84,235,.32)}
 .scroll-cue-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);transition:background .25s,color .25s}
@@ -81,8 +81,8 @@ nav a:not(.btn):hover{color:var(--ink)}nav a:not(.btn):hover::after{transform:sc
 
 /* 2D tartalék, ha a 3D nem indul */
 .bars2d{position:absolute;left:8%;right:8%;bottom:8%;height:52%;display:flex;align-items:flex-end;gap:2.5%}
-.b2{flex:1;min-width:0;border-radius:8px 8px 2px 2px;background:var(--accent);opacity:.45;height:calc(10% + 86% * var(--h));transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .06s)}
-.b2:last-child{background:var(--good);opacity:.85}
+.b2{flex:1;min-width:0;border-radius:8px 8px 2px 2px;background:#0b1844;opacity:.75;height:calc(10% + 86% * var(--h));transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .06s)}
+.b2:last-child{background:var(--accent);opacity:1}
 @keyframes grow{from{transform:scaleY(0)}}
 .dbg{position:absolute;left:0;right:0;top:76px;margin:0;padding:.5rem;background:#fee;color:#900;font:600 .8rem var(--body);z-index:5}
 
@@ -107,31 +107,65 @@ h2::after{content:"";display:block;width:40px;height:3px;border-radius:3px;backg
 
 /* ikon csempék */
 .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:1rem;transition:transform .3s}
-.card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.card:hover .ic,.card.is-active .ic{transform:rotate(-8deg) scale(1.08)}
 .ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c0{background:var(--accent-soft);color:var(--accent)}.c1{background:#fff3d6;color:#b87400}
 .c2{background:#d9f7ea;color:#0a8f62}.c3{background:#ffe3ea;color:#d4325c}
 
+/* ===== Veszteség-kalkulátor + Iparági gyorsválasztók & ROI mérleg ===== */
 .calc{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;border-radius:22px;padding:2rem}
-.sliders{display:grid;gap:1.6rem;align-content:start}
-.sliders label{display:grid;gap:.5rem;font-weight:600}
-output{color:var(--accent);font:800 1.5rem var(--head)}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
+.sliders{display:grid;gap:1.45rem;align-content:start}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+.presets-lbl{font-size:.82rem;font-weight:600;color:var(--muted);margin-right:.2rem}
+.preset-btn{font:600 .8rem var(--head);padding:.36em .78em;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.preset-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.preset-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px -8px rgba(47,84,235,.7)}
+
+.sliders label{display:grid;gap:.45rem;font-weight:600}
+output{color:var(--accent);font:800 1.45rem var(--head)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--accent) var(--fill,30%),#dbe3f4 var(--fill,30%));outline:0;cursor:pointer;margin:.45rem 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 3px 10px rgba(11,16,32,.28);transition:transform .15s,background .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12);background:var(--accent-hi)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 3px 10px rgba(11,16,32,.28);transition:transform .15s,background .15s}
+
 .total{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);padding-left:2rem}
 .total p{margin:0;color:var(--muted)}
-.sum{font:800 clamp(2rem,4.5vw,3rem) var(--head);letter-spacing:-.03em;margin:.1rem 0 1rem;color:var(--accent)}
-.sum-s{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--ink)}
+.sum{font:800 clamp(2rem,4.5vw,3rem) var(--head);letter-spacing:-.03em;margin:.1rem 0 .85rem;color:var(--accent)}
+.sum-s{font-size:clamp(1.55rem,3.2vw,2.1rem);color:var(--ink)}
 .sum.flash{animation:flash .5s ease-out}
 @keyframes flash{30%{transform:scale(1.04)}}
-.payback{margin-top:.4rem!important;padding:.9rem 1rem;border-radius:12px;background:var(--accent-soft);color:var(--ink)!important;font-weight:500}
 
-.steps{list-style:none;counter-reset:s;padding:0;margin:2rem 0 2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.steps li{counter-increment:s;border-radius:var(--r);padding:1.6rem}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 1.1rem var(--head);margin-bottom:1rem}
+.roi-meter{margin:.15rem 0 .95rem;padding:.75rem .9rem;border-radius:12px;background:rgba(245,247,250,.92);border:1px solid var(--line)}
+.roi-labels{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);margin-bottom:.45rem}
+.roi-labels b{color:var(--ink)}
+#roiRatioTag{font:700 .78rem var(--head);color:var(--accent);background:var(--accent-soft);padding:.18em .65em;border-radius:999px;white-space:nowrap}
+.roi-track{position:relative;height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;display:flex}
+.roi-cost{height:100%;width:12%;background:var(--accent);flex:none}
+.roi-loss{height:100%;width:55%;background:linear-gradient(90deg,#f97316,var(--bad));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+
+.payback-box{padding:.9rem 1rem;border-radius:12px;background:var(--accent-soft)}
+.payback{margin:0!important;color:var(--ink)!important;font-weight:500;font-size:.95rem}
+.payback-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:.6rem}
+.p-dot{width:10px;height:10px;border-radius:3px;background:var(--accent);opacity:.88;transition:transform .25s ease}
+.p-dot.extra{width:auto;height:auto;padding:0 6px;font:700 .72rem/14px var(--head);color:#fff}
+
+/* ===== Hogyan működik: görgetésre lépcsőzetesen felemelkedő buborékok ===== */
+#hogyan{position:relative}
+.steps-rail{display:none}
+.steps{list-style:none;counter-reset:s;padding:0;margin:2rem 0 2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;position:relative}
+.steps li.step-bubble{counter-increment:s;border-radius:var(--r);padding:1.6rem;will-change:transform,opacity;transition:border-color .25s,box-shadow .25s}
+.steps li.step-bubble.is-lit{border-color:rgba(47,84,235,.42);box-shadow:0 16px 34px -20px rgba(47,84,235,.26)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 1.1rem var(--head);margin-bottom:1rem;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,color .35s}
 .steps li:nth-child(1)::before{background:#dfe7ff;color:var(--accent)}
 .steps li:nth-child(2)::before{background:#fff3d6;color:#b87400}
 .steps li:nth-child(3)::before{background:#d9f7ea;color:#0a8f62}
+.steps li.is-lit::before{transform:scale(1.06)}
 .steps p{color:var(--muted);margin:0}
+
+@media (min-width:901px){
+  .steps-rail{display:block;position:relative;height:3px;background:rgba(47,84,235,.14);border-radius:999px;margin:1.4rem 4% -0.6rem;overflow:hidden}
+  .steps-rail-fill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#192e82,var(--accent));transform-origin:left;transform:scaleX(var(--step-prog,0));transition:transform .12s linear}
+}
 
 .matrix-wrap{border-radius:22px;overflow-x:auto}
 .matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:720px}
@@ -162,8 +196,8 @@ form{border-radius:22px;padding:1.9rem;display:grid;gap:1.1rem;margin-top:1.5rem
 label,legend{font-weight:600;font-size:.95rem}
 label{display:grid;gap:.35rem}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:.4rem}
-input,select{font:inherit;padding:.75em .9em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.95);color:var(--ink);transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,84,235,.15)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select{font:inherit;padding:.75em .9em;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.95);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:not([type=range]):not([type=checkbox]):not([type=radio]):focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,84,235,.15)}
 input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--bad)}
 .radios{display:flex;flex-wrap:wrap;gap:.6rem}
 .radios label{display:block;font-weight:500}.radios input{position:absolute;opacity:0}
@@ -206,11 +240,11 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;font-size:.95rem;color:
 
   /* Kalkulátor: kissé eltolt befoglaló és kiemelkedő eredménykártya */
   #problema .calc{--ox:-12px}
-  #problema .total{border-left:1px solid rgba(47,84,235,.18);background:rgba(255,255,255,.88);border-radius:18px;padding:1.6rem 1.8rem;box-shadow:0 18px 36px -22px rgba(11,16,32,.24);transform:translate(18px,22px)}
+  #problema .total{border-left:1px solid rgba(47,84,235,.18);background:rgba(255,255,255,.92);border-radius:18px;padding:1.6rem 1.8rem;box-shadow:0 18px 36px -22px rgba(11,16,32,.24);transform:translate(18px,22px)}
 
-  /* Hogyan működik: felfelé ívelő lépcsőzetes elrendezés */
-  #hogyan .steps li:nth-child(1){--ox:-10px;--oy:38px}
-  #hogyan .steps li:nth-child(2){--ox:0px;--oy:12px}
+  /* Hogyan működik: felfelé ívelő lépcsőzetes végpozíciók */
+  #hogyan .steps li:nth-child(1){--ox:-10px;--oy:44px}
+  #hogyan .steps li:nth-child(2){--ox:0px;--oy:14px}
   #hogyan .steps li:nth-child(3){--ox:12px;--oy:-16px}
 
   /* Kinek ideális: eltolt kétoszlopos elrendezés */
@@ -246,9 +280,26 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;font-size:.95rem;color:
 /* számok sáv */
 .stats-sec{padding:2rem 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-radius:22px;padding:2rem 1.5rem;text-align:center}
-.stats-sec .stats{background:rgba(11,16,32,.92);border-color:var(--ink)}
-.stats b{display:block;font:800 clamp(2.4rem,5vw,3.5rem)/1 var(--head);letter-spacing:-.04em;color:#8da4ff}
+.stats-sec .stats{background: var(--accent);border-color:var(--accent); box-shadow:0 18px 36px -22px rgba(11,16,32,.24)}
+.stats b{display:block;font:800 clamp(2.4rem,5vw,3.5rem)/1 var(--head);letter-spacing:-.04em;color: white}
 .stats span{color:rgba(255,255,255,.72);font-size:.95rem}
+
+.hero-tagline {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-tagline.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
 
 /* jogi oldalak */
 .legal-hero{padding:3rem 0 1.2rem}
@@ -279,4 +330,4 @@ nav.open{display:flex}nav a{padding:.8rem 0}nav .btn{margin-top:.4rem}
 }
 @media (max-width:640px){.legal dl{grid-template-columns:1fr}.legal dd{border-top:0;padding-top:0}.legal-card{padding:1.4rem 1.2rem}}
 @media (max-width:520px){.confirm dl{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.note,.w,.js .matrix .yes{opacity:1;transform:translate(var(--ox,0px),var(--oy,0px)) rotate(var(--rot,0deg))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.note,.w,.js .matrix .yes,.steps li.step-bubble{opacity:1!important;transform:translate(var(--ox,0px),var(--oy,0px)) rotate(var(--rot,0deg))!important}}

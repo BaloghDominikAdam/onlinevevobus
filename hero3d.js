@@ -1,12 +1,3 @@
-/* Letisztult, építészeti és luxus ihletésű Three.js tér:
-   - Nincsenek felesleges díszletek vagy összegabalyodó vonalak: 7 karcsú, lágyan lekerekített
-     zafírüveg és szálcsiszolt pezsgőarany monolit-penge alakul át hullámszerű,
-     késleltetett (staggered) mozgással görgetés közben:
-     0. Hero: Növekedési horizont – selymes dominóhullámban emelkedő monolitok, finom arany élfénnyel.
-     1. Előnyök & Statisztikák: Precíziós legyező-ív (svájci óraszerkezet ihletésű balansz-ív, nyugodt fényhullámmal).
-     2. Veszteség-kalkulátor: Lebegő, vízszintes üveg–arany teraszok / lépcsőfokok felfelé ívelő pályán.
-     3. Hogyan működik & Kinek ideális: Szimmetrikus építészeti oszlopkapu, felette pezsgőarany szemöldökgerendával.
-     4. Csomagok & Konzultáció: Háromszintű luxus piedesztál a csomagok mögött, középen arany főoszloppal. */
 window.initHero3D = function (stage, o) {
   const THREE = window.THREE;
   const canvas = stage.querySelector('canvas');
@@ -14,13 +5,12 @@ window.initHero3D = function (stage, o) {
   const css = getComputedStyle(document.documentElement);
   const col = (n, d) => new THREE.Color(css.getPropertyValue(n).trim() || d);
 
-  const BLUE = col('--accent', '#2f54eb');
+  const BLUE = col('--accent', '#2f54eb');         // Pontos fő kék (#2f54eb)
   const BG = col('--bg', '#f5f7fa');
-  const ICE = new THREE.Color('#dfe8ff');
-  const MID_BLUE = new THREE.Color('#6b8aff');
-  const DEEP_BLUE = new THREE.Color('#1d3bc4');
-  const CHAMPAGNE = new THREE.Color('#d4af37');
-  const GOLD_EMISSIVE = new THREE.Color('#8a6d14');
+  const DARKEST_BLUE = new THREE.Color('#070f2c'); // Legelső, legsötétebb éjkék oszlop
+  const DEEP_EMISSIVE = new THREE.Color('#0c1b4d');
+  const LOSS_RED = col('--bad', '#d92d20');        // Veszteség-kalkulátor elfolyó bevétel színe
+  const LOSS_EMISSIVE = new THREE.Color('#7f1d1d');
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -31,29 +21,29 @@ window.initHero3D = function (stage, o) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.02;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(BG, 0.0075);
+  scene.fog = new THREE.FogExp2(BG, 0.0072);
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 220);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 240);
 
-  // Lágy, galériaszerű stúdió világítás
-  scene.add(new THREE.AmbientLight(0xffffff, 1.45));
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d2fe, 1.1);
+  // Tiszta, kiegyensúlyozott stúdió világítás, hogy a kék árnyalatok és a #2f54eb fő kék hűen jelenjenek meg
+  scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d2fe, 0.95);
   hemi.position.set(0, 24, 0);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-  keyLight.position.set(-8, 18, 14);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
+  keyLight.position.set(-7, 18, 15);
   scene.add(keyLight);
 
-  const warmFill = new THREE.DirectionalLight(0xfff2cc, 0.95);
-  warmFill.position.set(10, 6, 12);
-  scene.add(warmFill);
+  const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.75);
+  rimLight.position.set(11, 8, 12);
+  scene.add(rimLight);
 
   // =========================================================================
-  // 1. A 7 ÉPÍTÉSZETI MONOLIT-PENGE (Egységgeometria + finom élfény)
+  // 1. A 7 ÉPÍTÉSZETI MONOLIT-OSZLOP
   // =========================================================================
   const root = new THREE.Group();
   scene.add(root);
@@ -66,9 +56,9 @@ window.initHero3D = function (stage, o) {
     c.width = c.height = 128;
     const ctx = c.getContext('2d');
     const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 60);
-    g.addColorStop(0, 'rgba(15, 23, 42, 0.2)');
-    g.addColorStop(0.55, 'rgba(47, 84, 235, 0.06)');
-    g.addColorStop(1, 'rgba(15, 23, 42, 0)');
+    g.addColorStop(0, 'rgba(11, 16, 32, 0.22)');
+    g.addColorStop(0.55, 'rgba(47, 84, 235, 0.08)');
+    g.addColorStop(1, 'rgba(11, 16, 32, 0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
@@ -81,7 +71,7 @@ window.initHero3D = function (stage, o) {
   const baseWidth = (N - 1) * DX + 2.8;
   const baseLine = new THREE.Mesh(
     new THREE.BoxGeometry(baseWidth, 0.026, 0.026),
-    new THREE.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.7 })
+    new THREE.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.75 })
   );
   baseLine.position.set(0, 0.01, 0);
   heroFloorGroup.add(baseLine);
@@ -101,7 +91,7 @@ window.initHero3D = function (stage, o) {
     return s;
   }
 
-  // Egységméretű (1 x 1 x 1) lekerekített élű monolit, alja y=0-n
+  // Egységméretű (1 x 1 x 1) lekerekített élű oszlop, talpa y=0-n
   const slabGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1, 1, 0.14), {
     depth: 1,
     bevelEnabled: false,
@@ -111,7 +101,7 @@ window.initHero3D = function (stage, o) {
 
   const heroTargets = Array.from({ length: N }, (_, i) => {
     const u = i / (N - 1);
-    return 0.85 + 4.55 * Math.pow(u, 1.55);
+    return 0.85 + 4.55 * Math.pow(u, 1.52);
   });
 
   const slabs = [];
@@ -119,23 +109,21 @@ window.initHero3D = function (stage, o) {
 
   for (let i = 0; i < N; i++) {
     const u = i / (N - 1);
-    const baseBlue = new THREE.Color();
-    if (u < 0.5) {
-      baseBlue.copy(ICE).lerp(MID_BLUE, u * 2);
-    } else {
-      baseBlue.copy(MID_BLUE).lerp(BLUE, (u - 0.5) * 2);
-    }
+    // Az utolsó oszlop (i === N - 1) pontosan a main kék (#2f54eb),
+    // előtte pedig balról jobbra egyre sötétebb kék árnyalatok (#070f2c -> #2747c7).
+    const shadeT = Math.pow(u, 1.15);
+    const stepBlue = DARKEST_BLUE.clone().lerp(BLUE, shadeT);
 
     const mat = new THREE.MeshPhysicalMaterial({
-      color: baseBlue.clone(),
-      emissive: DEEP_BLUE.clone(),
-      emissiveIntensity: 0.06,
-      roughness: 0.3,
-      metalness: 0.05,
+      color: stepBlue.clone(),
+      emissive: DEEP_EMISSIVE.clone(),
+      emissiveIntensity: i === N - 1 ? 0.16 : 0.05,
+      roughness: 0.28,
+      metalness: 0.06,
       clearcoat: 0.45,
-      clearcoatRoughness: 0.2,
+      clearcoatRoughness: 0.22,
       transparent: true,
-      opacity: 0.9
+      opacity: 0.94
     });
 
     const mesh = new THREE.Mesh(slabGeo, mat);
@@ -143,7 +131,7 @@ window.initHero3D = function (stage, o) {
 
     const sh = new THREE.Mesh(
       new THREE.PlaneGeometry(2.3, 1.4),
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.72, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.75, depthWrite: false })
     );
     sh.rotation.x = -Math.PI / 2;
     sh.position.set(X0 + i * DX, 0.005, 0.04);
@@ -153,247 +141,402 @@ window.initHero3D = function (stage, o) {
     slabs.push({
       mesh,
       mat,
-      baseBlue,
+      stepBlue,
       tgt: heroTargets[i]
     });
   }
 
   // =========================================================================
-  // 2. HERO FINOM ARANY HORIZONT-ÍV & ÁTTETSZŐ GRÁDIENS FÜGGÖNY (Csak a Hero-ban)
+  // 2. HERO NÖVEKEDÉSI ÍV & FŐ KÉK GRÁDIENS FÜGGÖNY
   // =========================================================================
-  const CURVE_SAMPLES = 96;
-  const curveZ = 0.24;
+const CURVE_SAMPLES = 96;
+const curveZ = 0.24;
+const LINE_WIDTH = 0.042; // Itt tudod állítani a nyíl szárának vastagságát
 
-  const curtainGeo = new THREE.BufferGeometry();
-  const curtainPos = new Float32Array(CURVE_SAMPLES * 2 * 3);
-  const curtainCol = new Float32Array(CURVE_SAMPLES * 2 * 4);
-  const curtainIdx = [];
-  for (let k = 0; k < CURVE_SAMPLES - 1; k++) {
-    const a = k * 2, b = a + 1, c = a + 2, d = a + 3;
-    curtainIdx.push(a, b, c, b, d, c);
+// 5 mp-es ciklus beállításai
+const ARROW_CYCLE = 5.0; // Teljes ciklusidő (mp)
+const ARROW_DRAW = 1.2;  // Kirajzolás ideje (mp)
+const ARROW_FADE = 0.45; // Elhalványulás ideje a ciklus végén (mp)
+const arrowClock = new THREE.Clock();
+
+const curtainGeo = new THREE.BufferGeometry();
+const curtainPos = new Float32Array(CURVE_SAMPLES * 2 * 3);
+const curtainCol = new Float32Array(CURVE_SAMPLES * 2 * 4);
+const curtainIdx = [];
+for (let k = 0; k < CURVE_SAMPLES - 1; k++) {
+  const a = k * 2, b = a + 1, c = a + 2, d = a + 3;
+  curtainIdx.push(a, b, c, b, d, c);
+}
+curtainGeo.setIndex(curtainIdx);
+curtainGeo.setAttribute('position', new THREE.BufferAttribute(curtainPos, 3).setUsage(THREE.DynamicDrawUsage));
+curtainGeo.setAttribute('color', new THREE.BufferAttribute(curtainCol, 4).setUsage(THREE.DynamicDrawUsage));
+
+const curtainMesh = new THREE.Mesh(
+  curtainGeo,
+  new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false })
+);
+curtainMesh.frustumCulled = false;
+heroFloorGroup.add(curtainMesh);
+
+// Vastagított kék (#2f54eb) növekedési trendvonal (szalag mesh)
+const horizonLineGeo = new THREE.BufferGeometry();
+const horizonLinePos = new Float32Array(CURVE_SAMPLES * 2 * 3);
+horizonLineGeo.setIndex(curtainIdx);
+horizonLineGeo.setAttribute('position', new THREE.BufferAttribute(horizonLinePos, 3).setUsage(THREE.DynamicDrawUsage));
+
+const horizonLineMat = new THREE.MeshBasicMaterial({
+  color: BLUE,
+  transparent: true,
+  opacity: 0.92,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+const horizonLine = new THREE.Mesh(horizonLineGeo, horizonLineMat);
+horizonLine.frustumCulled = false;
+heroFloorGroup.add(horizonLine);
+
+// Arányosan nagyobb nyílhegy a vastagabb szárhoz
+const arrowShape = new THREE.Shape();
+arrowShape.moveTo(0.21, 0);
+arrowShape.lineTo(-0.12, 0.115);
+arrowShape.lineTo(-0.05, 0);
+arrowShape.lineTo(-0.12, -0.115);
+arrowShape.closePath();
+
+const arrowHeadGeo = new THREE.ShapeGeometry(arrowShape);
+const arrowHeadMat = new THREE.MeshBasicMaterial({
+  color: BLUE,
+  transparent: true,
+  opacity: 0.92,
+  side: THREE.DoubleSide,
+  depthWrite: false
+});
+const arrowHead = new THREE.Mesh(arrowHeadGeo, arrowHeadMat);
+arrowHead.frustumCulled = false;
+heroFloorGroup.add(arrowHead);
+
+let headlineRevealed = false;
+
+function updateHeroAccents(prog, heroFade) {
+  heroFloorGroup.visible = heroFade > 0.01;
+  if (!heroFloorGroup.visible) return;
+
+  const cycleTime = arrowClock.getElapsedTime() % ARROW_CYCLE;
+
+  // 1. Kirajzolás (0 -> 1.2 mp)
+  const rawT = clamp(cycleTime / ARROW_DRAW, 0, 1);
+  const loopProg = 1 - Math.pow(1 - rawT, 3);
+  const activeProg = prog * loopProg;
+
+  // Egyszeri, késleltetett megjelenítés a nyíl beérkezése után (+350 ms)
+  if (!headlineRevealed && activeProg >= 0.98) {
+    headlineRevealed = true;
+    setTimeout(() => {
+      const taglineEl = document.getElementById('hero-tagline');
+      if (taglineEl) {
+        taglineEl.classList.add('is-visible');
+      }
+    }, 350);
   }
-  curtainGeo.setIndex(curtainIdx);
-  curtainGeo.setAttribute('position', new THREE.BufferAttribute(curtainPos, 3).setUsage(THREE.DynamicDrawUsage));
-  curtainGeo.setAttribute('color', new THREE.BufferAttribute(curtainCol, 4).setUsage(THREE.DynamicDrawUsage));
 
-  const curtainMesh = new THREE.Mesh(
-    curtainGeo,
-    new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false })
-  );
-  curtainMesh.frustumCulled = false;
-  heroFloorGroup.add(curtainMesh);
+  // 2. Lágy elhalványulás a ciklus utolsó 0.45 másodpercében
+  const fadeStart = ARROW_CYCLE - ARROW_FADE;
+  const fadeT = cycleTime > fadeStart
+    ? clamp((ARROW_CYCLE - cycleTime) / ARROW_FADE, 0, 1)
+    : 1;
+  const resetFade = fadeT * fadeT * (3 - 2 * fadeT);
 
-  // Pengevékony pezsgőarany fényvonal a Hero monolitok csúcsai felett
-  const linePts = Array.from({ length: CURVE_SAMPLES }, () => new THREE.Vector3());
-  const horizonLineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
-  const horizonLineMat = new THREE.LineBasicMaterial({ color: CHAMPAGNE, transparent: true, opacity: 0.92 });
-  const horizonLine = new THREE.Line(horizonLineGeo, horizonLineMat);
-  horizonLine.frustumCulled = false;
-  heroFloorGroup.add(horizonLine);
+  const ctrlPts = slabs.map((s, i) => new THREE.Vector3(X0 + i * DX, s.mesh.scale.y + 0.34, curveZ));
+  const fullCurve = new THREE.CatmullRomCurve3(ctrlPts, false, 'catmullrom', 0.45);
+  const clampedProg = clamp(activeProg, 0.001, 1);
+  const halfWidth = LINE_WIDTH * 0.5;
 
-  function updateHeroAccents(prog, heroFade) {
-    heroFloorGroup.visible = heroFade > 0.01;
-    if (!heroFloorGroup.visible) return;
+  for (let k = 0; k < CURVE_SAMPLES; k++) {
+    const s = (k / (CURVE_SAMPLES - 1)) * clampedProg;
+    const pt = fullCurve.getPoint(s);
+    const tan = fullCurve.getTangent(s);
 
-    const ctrlPts = slabs.map((s, i) => new THREE.Vector3(X0 + i * DX, s.mesh.scale.y + 0.34, curveZ));
-    const fullCurve = new THREE.CatmullRomCurve3(ctrlPts, false, 'catmullrom', 0.45);
-    const clampedProg = clamp(prog, 0.001, 1);
+    // Merőleges irányvektor az XY síkban a vonalvastagsághoz
+    const len = Math.hypot(-tan.y, tan.x) || 1;
+    const ox = (-tan.y / len) * halfWidth;
+    const oy = (tan.x / len) * halfWidth;
 
-    const posAttr = horizonLineGeo.attributes.position;
-    for (let k = 0; k < CURVE_SAMPLES; k++) {
-      const s = (k / (CURVE_SAMPLES - 1)) * clampedProg;
-      const pt = fullCurve.getPoint(s);
-      posAttr.setXYZ(k, pt.x, pt.y, pt.z);
+    const vi = k * 2;
 
-      const vi = k * 2;
-      curtainPos[vi * 3] = pt.x;
-      curtainPos[vi * 3 + 1] = pt.y;
-      curtainPos[vi * 3 + 2] = pt.z - 0.02;
+    // Vastagított vonal felső és alsó éle
+    horizonLinePos[vi * 3] = pt.x + ox;
+    horizonLinePos[vi * 3 + 1] = pt.y + oy;
+    horizonLinePos[vi * 3 + 2] = pt.z;
 
-      curtainPos[(vi + 1) * 3] = pt.x;
-      curtainPos[(vi + 1) * 3 + 1] = 0.02;
-      curtainPos[(vi + 1) * 3 + 2] = pt.z - 0.02;
+    horizonLinePos[(vi + 1) * 3] = pt.x - ox;
+    horizonLinePos[(vi + 1) * 3 + 1] = pt.y - oy;
+    horizonLinePos[(vi + 1) * 3 + 2] = pt.z;
 
-      curtainCol[vi * 4] = BLUE.r;
-      curtainCol[vi * 4 + 1] = BLUE.g;
-      curtainCol[vi * 4 + 2] = BLUE.b;
-      curtainCol[vi * 4 + 3] = 0.13 * heroFade * (prog > 0.02 ? 1 : 0);
+    // Alatta lévő gradiens függöny
+    curtainPos[vi * 3] = pt.x;
+    curtainPos[vi * 3 + 1] = pt.y;
+    curtainPos[vi * 3 + 2] = pt.z - 0.02;
 
-      curtainCol[(vi + 1) * 4] = BLUE.r;
-      curtainCol[(vi + 1) * 4 + 1] = BLUE.g;
-      curtainCol[(vi + 1) * 4 + 2] = BLUE.b;
-      curtainCol[(vi + 1) * 4 + 3] = 0.0;
-    }
-    posAttr.needsUpdate = true;
-    curtainGeo.attributes.position.needsUpdate = true;
-    curtainGeo.attributes.color.needsUpdate = true;
+    curtainPos[(vi + 1) * 3] = pt.x;
+    curtainPos[(vi + 1) * 3 + 1] = 0.02;
+    curtainPos[(vi + 1) * 3 + 2] = pt.z - 0.02;
 
-    horizonLine.visible = prog > 0.02;
-    horizonLineMat.opacity = 0.92 * heroFade;
-    baseLine.material.opacity = 0.7 * heroFade;
-    shadows.forEach(sh => { sh.material.opacity = 0.72 * heroFade; });
+    curtainCol[vi * 4] = BLUE.r;
+    curtainCol[vi * 4 + 1] = BLUE.g;
+    curtainCol[vi * 4 + 2] = BLUE.b;
+    curtainCol[vi * 4 + 3] = 0.14 * heroFade * resetFade * (activeProg > 0.02 ? 1 : 0);
+
+    curtainCol[(vi + 1) * 4] = BLUE.r;
+    curtainCol[(vi + 1) * 4 + 1] = BLUE.g;
+    curtainCol[(vi + 1) * 4 + 2] = BLUE.b;
+    curtainCol[(vi + 1) * 4 + 3] = 0.0;
   }
+  horizonLineGeo.attributes.position.needsUpdate = true;
+  curtainGeo.attributes.position.needsUpdate = true;
+  curtainGeo.attributes.color.needsUpdate = true;
+
+  // Nyílhegy pozicionálása és elforgatása a görbe aktuális végpontján
+  const tipPt = fullCurve.getPoint(clampedProg);
+  const tangent = fullCurve.getTangent(clampedProg);
+  arrowHead.position.copy(tipPt);
+  arrowHead.rotation.z = Math.atan2(tangent.y, tangent.x);
+
+  const isVisible = activeProg > 0.02 && resetFade > 0.005;
+  horizonLine.visible = isVisible;
+  arrowHead.visible = isVisible;
+
+  horizonLineMat.opacity = 0.92 * heroFade * resetFade;
+  arrowHeadMat.opacity = 0.92 * heroFade * resetFade;
+  baseLine.material.opacity = 0.75 * heroFade;
+  shadows.forEach(sh => { sh.material.opacity = 0.75 * heroFade; });
+}
 
   // =========================================================================
-  // 3. AZ 5 LETISZTULT ÁLLAPOT (Staggered / hullámszerű átmenetekkel)
+  // 3. TÉMÁHOZ KAPCSOLÓDÓ 7 ÁLLAPOT (Minden szekcióhoz saját üzleti logika)
   // =========================================================================
+  let smoothCalcMissed = 3;
+  let smoothCalcAvg = 80000;
+  let smoothCalcConv = 40;
+  let smoothStepsProg = 0;
+  let smoothInd = [-1, -1, -1, -1].map(() => 0);
+  let smoothPkg = [0, 0, 0];
+  let smoothFormProg = 0;
+
   function getStagePose(stageIdx, i, introH, t) {
     const u = i / (N - 1);
 
+    // 0. HERO: Növekedési lépcső ("A vállalkozásod most" -> "A vállalkozásod potenciálja")
+    // Az utolsó oszlop pontos fő kék (#2f54eb), előtte egyre sötétebb kék.
     if (stageIdx === 0) {
-      // 0. Hero: Növekedési horizont
       return {
         x: X0 + i * DX,
         y: 0.0,
         z: 0.0,
         sx: 1.18,
         sy: introH,
+        sz: 0.36,
+        rx: 0.0,
+        ry: 0.0,
+        rz: 0.0,
+        colorMode: 'stepBlue',
+        accentBoost: i === N - 1 ? 1.0 : 0.0,
+        lossWeight: 0.0
+      };
+    }
+
+    // 1. ELŐNYÖK & STATISZTIKÁK: 7 napos / 0–24 órás foglalási óramű
+    // Hétfőtől vasárnapig 7 egyenletes idősáv, amelyeken nyugodt, folyamatos 0–24 pásztázó
+    // foglalási hullám halad végig (vizualizálva, hogy munka közben is telik a naptár).
+    if (stageIdx === 1) {
+      const scanPos = reduce ? 3.0 : ((t * 1.35) % (N + 1.5)) - 0.75;
+      const distToScan = Math.abs(i - scanPos);
+      const activePulse = Math.max(0, 1 - distToScan / 1.65);
+      return {
+        x: -6.3 + i * 2.1,
+        y: -12.6,
+        z: -1.4 + activePulse * 0.45,
+        sx: 0.92,
+        sy: 2.35 + activePulse * 1.35,
         sz: 0.34,
         rx: 0.0,
         ry: 0.0,
         rz: 0.0,
-        goldWeight: i === N - 1 ? 1.0 : 0.0,
-        shimmer: 0.0
+        colorMode: 'stepBlue',
+        accentBoost: activePulse * 0.95,
+        lossWeight: 0.0
       };
     }
 
-    if (stageIdx === 1) {
-      // 1. Előnyök & Statisztikák: Precíziós legyező-ív + nyugodt fényhullám
-      const ang = (u - 0.5) * 1.45;
-      const R = 5.4;
-      const cx = 2.2, cy = -9.2, cz = -1.5;
-      const wave = reduce ? 0 : Math.sin(t * 1.6 - i * 0.75);
-      return {
-        x: cx + Math.sin(ang) * R,
-        y: cy + Math.cos(ang) * R - 3.6 + wave * 0.08,
-        z: cz - Math.abs(u - 0.5) * 1.2 + wave * 0.14,
-        sx: 0.72,
-        sy: 3.1 + (1.0 - Math.abs(u - 0.5) * 2.0) * 0.9,
-        sz: 0.28,
-        rx: 0.08,
-        ry: -0.22,
-        rz: -ang * 0.85,
-        goldWeight: i === 3 ? 1.0 : 0.0,
-        shimmer: Math.max(0, wave) * 0.28
-      };
-    }
-
+    // 2. VESZTESÉG-KALKULÁTOR: Élő bevételi mérleg (Elfolyó hívások vs. Megtérülés)
+    // A csúszkák valós idejű értékei határozzák meg az oszlopok magasságát és a piros (elvesztett)
+    // vs. fő kék (megmentett / megtérülés feletti) arányt.
     if (stageIdx === 2) {
-      // 2. Veszteség-kalkulátor: Lebegő vízszintes üveg–arany teraszok
-      const floatY = reduce ? 0 : Math.sin(t * 1.15 + i * 0.8) * 0.11;
+      const missedNorm = clamp((smoothCalcMissed - 1) / 29, 0, 1);
+      const avgNorm = clamp((smoothCalcAvg - 15000) / 485000, 0, 1);
+      const convNorm = clamp((smoothCalcConv - 10) / 70, 0, 1);
+      const revenueIntensity = clamp(missedNorm * 0.45 + avgNorm * 0.35 + convNorm * 0.2, 0.08, 1);
+
+      // Az első oszlopok a fel nem vett hívások miatti veszteséget (pirosas árnyalat),
+      // a felsőbb oszlopok a rendszerrel megmentett tiszta bevételt (#2f54eb) mutatják.
+      const savedRatio = clamp(0.28 + avgNorm * 0.55 + convNorm * 0.17, 0.25, 0.86);
+      const thresholdIdx = (1 - savedRatio) * (N - 1);
+      const isSaved = i >= thresholdIdx;
+
+      const barH = 1.15 + (0.35 + 0.65 * u) * (1.2 + revenueIntensity * 3.1);
       return {
-        x: -6.2 + i * 2.05,
-        y: -21.8 + i * 0.78 + floatY,
-        z: -1.4 + Math.sin(u * Math.PI) * 1.1,
-        sx: 2.35,
-        sy: 0.28,
-        sz: 1.15,
-        rx: 0.14,
-        ry: 0.24 - u * 0.36,
+        x: -6.3 + i * 2.1,
+        y: -21.8,
+        z: -1.4 + (isSaved ? 0.25 : -0.15),
+        sx: 1.05,
+        sy: barH,
+        sz: 0.38,
+        rx: 0.0,
+        ry: 0.0,
         rz: 0.0,
-        goldWeight: i === N - 1 ? 1.0 : 0.0,
-        shimmer: 0.0
+        colorMode: isSaved ? 'mainBlue' : 'lossRed',
+        accentBoost: isSaved ? (0.45 + 0.55 * u) : 0.0,
+        lossWeight: isSaved ? 0.0 : clamp((thresholdIdx - i + 0.7) / 2.2, 0.35, 0.92)
       };
     }
 
+    // 3. HOGYAN MŰKÖDIK: 3-lépcsős automatizált ügyfélszerző folyamat
+    // A 7 oszlop 3 egyre magasodó lépcsőfokba rendeződik (1: Bekérés, 2: Kivitelezés, 3: 0–24 Foglalás),
+    // szinkronban a görgetésre felúszó 3 buborékkal, balról jobbra haladó adat-impulzussal.
     if (stageIdx === 3) {
-      // 3. Hogyan működik & Kinek ideális: Szimmetrikus építészeti oszlopkapu + arany gerenda
-      if (i < 3) {
-        const idx = i;
-        return {
-          x: -7.4 + idx * 0.95,
-          y: -34.2,
-          z: -1.8 + idx * 0.45,
-          sx: 0.68,
-          sy: 3.6 + idx * 0.45,
-          sz: 0.36,
-          rx: 0.0,
-          ry: 0.18,
-          rz: 0.0,
-          goldWeight: 0.0,
-          shimmer: 0.0
-        };
-      }
-      if (i === 3) {
-        const hoverY = reduce ? 0 : Math.sin(t * 0.9) * 0.06;
-        return {
-          x: 0.0,
-          y: -29.5 + hoverY,
-          z: -1.0,
-          sx: 9.6,
-          sy: 0.26,
-          sz: 0.42,
-          rx: 0.0,
-          ry: 0.0,
-          rz: 0.0,
-          goldWeight: 1.0,
-          shimmer: 0.1
-        };
-      }
-      const idx = 6 - i;
+      const stepGroup = i < 2 ? 0 : (i < 4 ? 1 : 2);
+      const groupHeights = [1.85, 3.05, 4.35];
+      const groupX = [-4.9, 0.0, 4.9];
+      const localOffset = stepGroup === 0 ? (i - 0.5) * 1.15 : (stepGroup === 1 ? (i - 2.5) * 1.15 : (i - 5.0) * 1.12);
+
+      // Balról jobbra haladó folyamat-impulzus (1 -> 2 -> 3. lépés)
+      const flowPos = reduce ? 2 : ((t * 1.1) % 3.6);
+      const flowHit = Math.max(0, 1 - Math.abs(stepGroup - flowPos) / 0.85);
+      const stepLift = clamp((smoothStepsProg - stepGroup * 0.22) / 0.45, 0, 1);
+
       return {
-        x: 7.4 - idx * 0.95,
-        y: -34.2,
-        z: -1.8 + idx * 0.45,
-        sx: 0.68,
-        sy: 3.6 + idx * 0.45,
+        x: groupX[stepGroup] + localOffset,
+        y: -30.6 - (1 - stepLift) * 0.65,
+        z: -1.5 + stepGroup * 0.28 + flowHit * 0.25,
+        sx: 0.92,
+        sy: groupHeights[stepGroup] * (0.65 + 0.35 * stepLift) + flowHit * 0.22,
         sz: 0.36,
         rx: 0.0,
-        ry: -0.18,
+        ry: 0.0,
         rz: 0.0,
-        goldWeight: 0.0,
-        shimmer: 0.0
+        colorMode: 'stepBlue',
+        accentBoost: clamp(stepGroup * 0.35 + flowHit * 0.65, 0, 1),
+        lossWeight: 0.0
       };
     }
 
-    // 4. Csomagok & Konzultáció: Háromszintű prémium piedesztál
-    if (i <= 1) {
-      const sub = i - 0.5;
+    // 4. KINEK IDEÁLIS: 4 iparági pillér (2x2-es rácsot keretező szektor-oszlopok)
+    // Ha a felhasználó rámutat valamelyik iparági kártyára (0..3), az ahhoz tartozó
+    // oszlopcsoport megemelkedik és fő kékben világít.
+    if (stageIdx === 4) {
+      // Kétoldalt szimmetrikus építészeti pillérek, 4 szektorra osztva:
+      // Szektor 0 (Épületgépészet): i=0,1 | Szektor 1 (Autóipar): i=5,6
+      // Szektor 2 (Egészségügy): i=2   | Szektor 3 (Személyes szolgáltatások): i=3,4
+      const sectorMap = [0, 0, 2, 3, 3, 1, 1];
+      const secId = sectorMap[i];
+      const indGlow = smoothInd[secId] || 0;
+
+      const xPositions = [-7.2, -5.95, -4.7, 0.0, 4.7, 5.95, 7.2];
+      const baseHeights = [3.4, 2.8, 2.3, 2.1, 2.3, 2.8, 3.4];
+
       return {
-        x: -5.4 + sub * 1.15,
-        y: -46.2,
-        z: -1.5 - Math.abs(sub) * 0.3,
-        sx: 0.95,
-        sy: 2.35 + i * 0.25,
-        sz: 0.45,
+        x: xPositions[i],
+        y: -39.2 + indGlow * 0.35,
+        z: -1.7 + indGlow * 0.55,
+        sx: 0.86,
+        sy: baseHeights[i] + indGlow * 1.15,
+        sz: 0.36,
         rx: 0.0,
-        ry: 0.14,
+        ry: i < 3 ? 0.14 : (i > 3 ? -0.14 : 0.0),
         rz: 0.0,
-        goldWeight: 0.0,
-        shimmer: 0.0
+        colorMode: 'stepBlue',
+        accentBoost: clamp(0.18 + indGlow * 0.82, 0, 1),
+        lossWeight: 0.0
       };
     }
-    if (i <= 4) {
-      const sub = i - 3.0;
-      const isCenter = i === 3;
-      const elevate = isCenter && !reduce ? Math.sin(t * 1.1) * 0.07 : 0;
+
+    // 5. CSOMAGOK ÉS ÁRAK: Háromszintű csomag-pódium
+    // Bal: Alap (i=0,1) | Közép: 0–24 Ügyfélszerző – Ajánlott (i=2,3,4) | Jobb: Prémium (i=5,6)
+    if (stageIdx === 5) {
+      const pkgIdx = i <= 1 ? 0 : (i <= 4 ? 1 : 2);
+      const hoverBoost = smoothPkg[pkgIdx] || 0;
+
+      if (pkgIdx === 0) {
+        const sub = i - 0.5;
+        return {
+          x: -5.4 + sub * 1.1,
+          y: -47.6 + hoverBoost * 0.25,
+          z: -1.5 + hoverBoost * 0.35,
+          sx: 0.94,
+          sy: 2.35 + i * 0.25 + hoverBoost * 0.55,
+          sz: 0.42,
+          rx: 0.0,
+          ry: 0.12,
+          rz: 0.0,
+          colorMode: 'stepBlue',
+          accentBoost: clamp(0.2 + hoverBoost * 0.8, 0, 1),
+          lossWeight: 0.0
+        };
+      }
+      if (pkgIdx === 1) {
+        const sub = i - 3.0;
+        const isCenter = i === 3;
+        return {
+          x: sub * 1.22,
+          y: -47.6 + hoverBoost * 0.32,
+          z: -1.05 + hoverBoost * 0.45,
+          sx: isCenter ? 1.08 : 0.96,
+          sy: (isCenter ? 4.35 : 3.65) + hoverBoost * 0.55,
+          sz: isCenter ? 0.5 : 0.42,
+          rx: 0.0,
+          ry: -sub * 0.1,
+          rz: 0.0,
+          colorMode: 'mainBlue',
+          accentBoost: 1.0,
+          lossWeight: 0.0
+        };
+      }
+      const sub = i - 5.5;
       return {
-        x: sub * 1.25,
-        y: -46.2 + elevate,
-        z: -1.1 - Math.abs(sub) * 0.35,
-        sx: isCenter ? 1.08 : 0.96,
-        sy: isCenter ? 4.15 : 3.45,
-        sz: isCenter ? 0.52 : 0.44,
+        x: 5.4 + sub * 1.1,
+        y: -47.6 + hoverBoost * 0.25,
+        z: -1.5 + hoverBoost * 0.35,
+        sx: 0.94,
+        sy: 3.15 - (i - 5) * 0.25 + hoverBoost * 0.55,
+        sz: 0.42,
         rx: 0.0,
-        ry: -sub * 0.12,
+        ry: -0.12,
         rz: 0.0,
-        goldWeight: isCenter ? 1.0 : 0.0,
-        shimmer: isCenter ? 0.12 : 0.0
+        colorMode: 'stepBlue',
+        accentBoost: clamp(0.45 + hoverBoost * 0.55, 0, 1),
+        lossWeight: 0.0
       };
     }
-    const sub = i - 5.5;
+
+    // 6. GYIK & KONZULTÁCIÓ: Összezáró konverziós kapu
+    // Az űrlap mezőinek kitöltése közben kívülről befelé haladva fő kék (#2f54eb) színbe zár.
+    const distFromCenter = Math.abs(i - 3) / 3; // 1.0 szélen -> 0.0 középen
+    const gateLock = clamp((smoothFormProg - (1 - distFromCenter) * 0.65) / 0.35, 0, 1);
+    const side = i < 3 ? -1 : (i > 3 ? 1 : 0);
+    const wingIdx = side === 0 ? 0 : (side < 0 ? 3 - i : i - 3);
+
     return {
-      x: 5.4 + sub * 1.15,
-      y: -46.2,
-      z: -1.5 - Math.abs(sub) * 0.3,
-      sx: 0.95,
-      sy: 2.95 - (i - 5) * 0.25,
-      sz: 0.45,
+      x: side * (4.8 + wingIdx * 1.05),
+      y: -56.4 + gateLock * 0.22,
+      z: -1.6 + (3 - wingIdx) * 0.22,
+      sx: side === 0 ? 1.0 : 0.85,
+      sy: (side === 0 ? 1.55 : 2.8 + wingIdx * 0.45) + gateLock * 0.4,
+      sz: 0.38,
       rx: 0.0,
-      ry: -0.14,
+      ry: -side * 0.16,
       rz: 0.0,
-      goldWeight: 0.0,
-      shimmer: 0.0
+      colorMode: 'stepBlue',
+      accentBoost: clamp(0.25 + gateLock * 0.75, 0, 1),
+      lossWeight: 0.0
     };
   }
 
@@ -403,25 +546,48 @@ window.initHero3D = function (stage, o) {
     return a + diff * t;
   }
 
-  const _tmpColor = new THREE.Color();
-  const _tmpEmissive = new THREE.Color();
+  const _targetColor = new THREE.Color();
+  const _targetEmissive = new THREE.Color();
 
-  function updateChoreography(t, scrollU) {
-    // Görgetési átmenet-zónák:
-    // 0.00..0.22 -> Stage 0 -> 1
-    // 0.22..0.46 -> Stage 1 -> 2
-    // 0.46..0.70 -> Stage 2 -> 3
-    // 0.70..0.93 -> Stage 3 -> 4
-    const knots = [0.0, 0.22, 0.46, 0.70, 0.93];
-    let sA = 0, sB = 0, segStart = 0, segEnd = 0.22;
-    if (scrollU <= knots[1]) {
-      sA = 0; sB = 1; segStart = knots[0]; segEnd = knots[1];
-    } else if (scrollU <= knots[2]) {
-      sA = 1; sB = 2; segStart = knots[1]; segEnd = knots[2];
-    } else if (scrollU <= knots[3]) {
-      sA = 2; sB = 3; segStart = knots[2]; segEnd = knots[3];
-    } else {
-      sA = 3; sB = 4; segStart = knots[3]; segEnd = knots[4];
+  function updateChoreography(t, scrollU, dt) {
+    // Külső interaktív állapotok simítása (kalkulátor, lépések, iparágak, csomagok, űrlap)
+    const st = window.__hero3dState || {};
+    const c = st.calc || { missed: 3, avg: 80000, conv: 40 };
+    const kLerp = Math.min(1, dt * 6.5 || 1);
+
+    smoothCalcMissed = lerp(smoothCalcMissed, c.missed || 3, kLerp);
+    smoothCalcAvg = lerp(smoothCalcAvg, c.avg || 80000, kLerp);
+    smoothCalcConv = lerp(smoothCalcConv, c.conv || 40, kLerp);
+    smoothStepsProg = lerp(smoothStepsProg, st.stepsProgress || 0, kLerp);
+    smoothFormProg = lerp(smoothFormProg, st.formProgress || 0, kLerp);
+
+    for (let sIdx = 0; sIdx < 4; sIdx++) {
+      const target = st.activeIndustry === sIdx ? 1 : 0;
+      smoothInd[sIdx] = lerp(smoothInd[sIdx], target, kLerp);
+    }
+    for (let pIdx = 0; pIdx < 3; pIdx++) {
+      const target = st.activePkgCol === (pIdx + 1) ? 1 : 0;
+      smoothPkg[pIdx] = lerp(smoothPkg[pIdx], target, kLerp);
+    }
+
+    // Görgetési átmenet-zónák a 7 szekcióhoz igazítva:
+    // 0: Hero (0.00 -> 0.14)
+    // 1: Előnyök & Statisztikák (0.14 -> 0.30)
+    // 2: Veszteség-kalkulátor (0.30 -> 0.47)
+    // 3: Hogyan működik (0.47 -> 0.62)
+    // 4: Kinek ideális (0.62 -> 0.77)
+    // 5: Csomagok és árak (0.77 -> 0.90)
+    // 6: GYIK & Konzultáció (0.90 -> 1.00)
+    const knots = [0.0, 0.14, 0.30, 0.47, 0.62, 0.77, 0.90];
+    let sA = 0, sB = 1, segStart = 0.0, segEnd = 0.14;
+    for (let k = 0; k < knots.length - 1; k++) {
+      if (scrollU <= knots[k + 1] || k === knots.length - 2) {
+        sA = k;
+        sB = k + 1;
+        segStart = knots[k];
+        segEnd = knots[k + 1];
+        break;
+      }
     }
 
     const segSpan = Math.max(0.001, segEnd - segStart);
@@ -434,12 +600,12 @@ window.initHero3D = function (stage, o) {
       const g = clamp((t - 0.18 - i * 0.09) / 0.95);
       let introH = s.tgt * (g <= 0 ? 0 : easeOutQuint(g));
       if (g >= 1 && !reduce) {
-        introH *= 1 + 0.015 * Math.sin(t * 1.35 + i * 0.75);
+        introH *= 1 + 0.012 * Math.sin(t * 1.3 + i * 0.75);
       }
       introH = Math.max(introH, 0.03);
 
-      // Késleltetett (staggered) átmenet elemenként, hogy hullámszerűen ússzanak át
-      const staggerSpan = 0.28;
+      // Késleltetett (staggered) átmenet oszloponként
+      const staggerSpan = 0.24;
       const itemDelay = (i / (N - 1)) * staggerSpan;
       const localT = clamp((rawSegT - itemDelay) / (1 - staggerSpan), 0, 1);
       const blend = easeInOutQuint(localT);
@@ -463,23 +629,24 @@ window.initHero3D = function (stage, o) {
         lerpAngle(pA.rz, pB.rz, blend)
       );
 
-      // Anyag-átmenet: a fókusz-elem selymesen pezsgőarannyá válik az adott szakaszban
-      const goldW = lerp(pA.goldWeight, pB.goldWeight, blend);
-      const shimmer = lerp(pA.shimmer, pB.shimmer, blend);
+      // Színinterpoláció: alapértelmezetten az egyre sötétebb kék -> fő kék (#2f54eb) skála,
+      // a kalkulátornál pedig az elfolyó hívásoknál finom piros veszteség-jelzés.
+      const accentBoost = lerp(pA.accentBoost, pB.accentBoost, blend);
+      const lossWeight = lerp(pA.lossWeight, pB.lossWeight, blend);
 
-      _tmpColor.copy(s.baseBlue).lerp(CHAMPAGNE, goldW);
-      if (shimmer > 0.001) {
-        _tmpColor.lerp(new THREE.Color(0xffffff), shimmer * 0.35);
+      _targetColor.copy(s.stepBlue).lerp(BLUE, accentBoost);
+      if (lossWeight > 0.001) {
+        _targetColor.lerp(LOSS_RED, lossWeight);
       }
-      s.mat.color.copy(_tmpColor);
+      s.mat.color.copy(_targetColor);
 
-      _tmpEmissive.copy(DEEP_BLUE).lerp(GOLD_EMISSIVE, goldW);
-      s.mat.emissive.copy(_tmpEmissive);
-      s.mat.emissiveIntensity = lerp(0.06, 0.2, goldW) + shimmer * 0.25;
-      s.mat.metalness = lerp(0.05, 0.84, goldW);
-      s.mat.roughness = lerp(0.3, 0.2, goldW);
-      s.mat.clearcoat = lerp(0.45, 0.65, goldW);
-      s.mat.opacity = lerp(0.9, 0.97, goldW);
+      _targetEmissive.copy(DEEP_EMISSIVE).lerp(BLUE, accentBoost * 0.45);
+      if (lossWeight > 0.001) {
+        _targetEmissive.lerp(LOSS_EMISSIVE, lossWeight * 0.7);
+      }
+      s.mat.emissive.copy(_targetEmissive);
+      s.mat.emissiveIntensity = 0.05 + accentBoost * 0.12 + lossWeight * 0.08;
+      s.mat.opacity = lerp(0.92, 0.98, Math.max(accentBoost, lossWeight));
     }
   }
 
@@ -507,14 +674,14 @@ window.initHero3D = function (stage, o) {
 
     const heroFade = 1 - clamp(scrollY / (innerHeight * 0.48), 0, 1);
     const intro = easeOutCubic(clamp(t / 2.2));
-    const scrollWorldY = -smoothScroll * 50.5;
+    const scrollWorldY = -smoothScroll * 60.5;
 
     camera.position.set(
-      mx * 1.05 + Math.sin(t * 0.12) * 0.24,
-      4.3 + (1 - intro) * 1.35 - my * 0.45 + scrollWorldY,
+      mx * 0.95 + Math.sin(t * 0.12) * 0.2,
+      4.3 + (1 - intro) * 1.35 - my * 0.42 + scrollWorldY,
       dist * (1 + (1 - intro) * 0.14)
     );
-    camera.lookAt(mx * 0.3, baseLookY + scrollWorldY, -1.0 * smoothScroll);
+    camera.lookAt(mx * 0.28, baseLookY + scrollWorldY, -1.0 * smoothScroll);
 
     return { heroFade };
   }
@@ -568,7 +735,7 @@ window.initHero3D = function (stage, o) {
     if (!reduce) t += dt;
 
     const { heroFade } = placeCamera(t, reduce ? 0 : dt);
-    updateChoreography(t, smoothScroll);
+    updateChoreography(t, smoothScroll, reduce ? 1 : dt);
 
     const prog = clamp((t - 0.3) / 1.4);
     updateHeroAccents(prog, heroFade);

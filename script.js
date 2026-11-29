@@ -4,7 +4,16 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = n => Math.round(n).toLocaleString('hu-HU').replace(/\u00a0/g, ' ');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"' }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* Megosztott állapot a Three.js 3D háttérhez, hogy minden szekció mozgása a témához kapcsolódjon */
+window.__hero3dState = {
+  calc: { missed: 3, avg: 80000, conv: 40, monthlyLost: 415680, yearlyLost: 4988160, paybackClients: 4, roiMultiple: 17 },
+  stepsProgress: 0,
+  activeIndustry: -1,
+  activePkgCol: 0,
+  formProgress: 0
+};
 
 /* ---------- Tartalom renderelése a CONFIG-ból ---------- */
 const ICONS = [
@@ -16,8 +25,10 @@ const ICONS = [
 $$('[data-brand]').forEach(el => el.textContent = C.BRAND);
 { const m = C.BRAND.match(/^(.+?)([A-ZÁÉÍÓÖŐÚÜŰ].*)$/), cut = m ? m[1].length : 3;
   $('.logo').innerHTML = `${esc(C.BRAND.slice(0, cut))}<span>${esc(C.BRAND.slice(cut))}</span>`; }
-$('#steps').innerHTML = C.steps.map(([t, d]) => `<li class="glass rv"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('');
-$('#industries').innerHTML = C.industries.map(([t, who, d], i) => `<article class="card glass spot rv"><span class="ic c${i % 4}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i % 4]}</svg></span><h3>${esc(t)}</h3><p class="who">${esc(who)}</p><p>${esc(d)}</p></article>`).join('');
+
+/* Hogyan működik buborékok: saját, görgetéshez kötött lépcsőzetes animációval (.step-bubble) */
+$('#steps').innerHTML = C.steps.map(([t, d], idx) => `<li class="glass step-bubble" data-step="${idx}"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('');
+$('#industries').innerHTML = C.industries.map(([t, who, d], i) => `<article class="card glass spot rv" data-ind="${i}" tabindex="0"><span class="ic c${i % 4}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i % 4]}</svg></span><h3>${esc(t)}</h3><p class="who">${esc(who)}</p><p>${esc(d)}</p></article>`).join('');
 $('#faq').innerHTML = C.faq.map(([q, a]) => `<details class="glass rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 const yes = '<span class="yes" aria-hidden="true">✓</span><span class="vh">Tartalmazza</span>';
@@ -44,10 +55,71 @@ const burger = $('.burger'), menu = $('#menu');
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
 menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 const bar = $('.progress');
-addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; }, { passive: true });
 $$('.rv').forEach((el, i) => el.style.setProperty('--d', (i % 3) * 0.08 + 's'));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .08 });
 $$('.rv').forEach(el => io.observe(el));
+
+/* ---------- Hogyan működik buborékok: görgetésre lépcsőzetesen emelkednek fel ---------- */
+const stepsSec = $('#hogyan');
+const stepsList = $('#steps');
+const stepBubbles = $$('.step-bubble', stepsList);
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+
+function updateStepsStaircase() {
+  if (!stepsSec || !stepsList || !stepBubbles.length) return;
+  if (reduce) {
+    stepsSec.style.setProperty('--step-prog', '1');
+    window.__hero3dState.stepsProgress = 1;
+    stepBubbles.forEach(li => {
+      li.style.opacity = '1';
+      li.style.transform = '';
+      li.classList.add('is-lit');
+    });
+    return;
+  }
+
+  const rect = stepsList.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  // A szakasz belépésétől (vh * 0.94) addig követjük, amíg a buboréksor a képernyő közép-felső részébe ér (vh * 0.36)
+  const startY = vh * 0.94;
+  const endY = vh * 0.36;
+  const rawProgress = clamp01((startY - rect.top) / Math.max(120, startY - endY));
+
+  stepsSec.style.setProperty('--step-prog', rawProgress.toFixed(3));
+  window.__hero3dState.stepsProgress = rawProgress;
+
+  const isDesktop = window.innerWidth > 900;
+  const desktopBaseOx = [-10, 0, 12];
+  const desktopBaseOy = [44, 14, -16];
+
+  stepBubbles.forEach((li, idx) => {
+    // Késleltetett ablakok: 1. buborék (0.00..0.44), 2. buborék (0.24..0.68), 3. buborék (0.48..0.92)
+    const winStart = idx * 0.24;
+    const winEnd = winStart + 0.44;
+    const localP = clamp01((rawProgress - winStart) / (winEnd - winStart));
+    const eased = easeOutCubic(localP);
+
+    const baseOx = isDesktop ? desktopBaseOx[idx] : 0;
+    const baseOy = isDesktop ? desktopBaseOy[idx] : 0;
+    // Lépcsőzetes emelkedés: az utolsó buborék mélyebbről emelkedik feljebb, igazi lépcsőfok-érzetet adva
+    const extraRise = (1 - eased) * (54 + idx * 14);
+    const scale = 0.94 + eased * 0.06;
+
+    li.style.opacity = eased.toFixed(3);
+    li.style.transform = `translate(${baseOx}px, ${(baseOy + extraRise).toFixed(1)}px) scale(${scale.toFixed(4)})`;
+    li.classList.toggle('is-lit', eased > 0.72);
+  });
+}
+
+function onScrollUpdate() {
+  const h = document.documentElement;
+  bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
+  updateStepsStaircase();
+}
+addEventListener('scroll', onScrollUpdate, { passive: true });
+addEventListener('resize', updateStepsStaircase, { passive: true });
+updateStepsStaircase();
 
 /* Főcím: szavankénti belépő animáció */
 const h1 = $('h1'); h1.setAttribute('aria-label', h1.textContent.trim());
@@ -65,7 +137,7 @@ const splitWords = node => [...node.childNodes].forEach(n => {
 });
 splitWords(h1);
 
-/* ---------- Veszteség-kalkulátor ---------- */
+/* ---------- Veszteség-kalkulátor + Iparági gyorsválasztók & 3D kapcsolat ---------- */
 const inp = id => $('#' + id);
 const shown = { monthly: 0, yearly: 0 };
 function animateTo(el, key, to) {
@@ -74,24 +146,99 @@ function animateTo(el, key, to) {
   const tick = t => { const p = Math.min((t - t0) / 400, 1); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1 && !reduce) requestAnimationFrame(tick); else el.textContent = fmt(to); };
   requestAnimationFrame(tick);
 }
+
+function updateRangeFill(slider) {
+  const min = +slider.min || 0, max = +slider.max || 100, val = +slider.value || 0;
+  const pct = ((val - min) / Math.max(1, max - min)) * 100;
+  slider.style.setProperty('--fill', pct.toFixed(1) + '%');
+}
+
 function calc() {
   const missed_calls_per_week = +inp('missed_calls_per_week').value;
   const avg_order_value = +inp('avg_order_value').value;
   const conversion_rate = +inp('conversion_rate').value;
+
+  $$('.sliders input[type=range]').forEach(updateRangeFill);
+
   const monthly_lost_clients = missed_calls_per_week * 4.33 * (conversion_rate / 100);
   const monthly_lost_revenue = monthly_lost_clients * avg_order_value;
   const yearly_lost_revenue = monthly_lost_revenue * 12;
   const payback_clients = Math.ceil(C.PRIORITY_PRICE / avg_order_value);
+  const monthly_fee = (C.packages.find(p => p.featured) || C.packages[1]).monthly || 24900;
+  const roi_multiple = Math.max(1, Math.round(monthly_lost_revenue / monthly_fee));
+
   inp('o_missed').textContent = missed_calls_per_week + ' db';
   inp('o_avg').textContent = fmt(avg_order_value) + ' Ft';
   inp('o_conv').textContent = conversion_rate + '%';
   animateTo(inp('monthly'), 'monthly', monthly_lost_revenue);
   animateTo(inp('yearly'), 'yearly', yearly_lost_revenue);
   inp('payback').textContent = `A ${fmt(C.PRIORITY_PRICE)} Ft-os 0–24 Ügyfélszerző csomag ára már ${payback_clients} db megmentett megrendelésből teljes egészében megtérül.`;
+
+  /* Vizuális ROI aránysáv és megtérülési rendelés-jelzők frissítése */
+  const ratioTag = $('#roiRatioTag');
+  const lossBar = $('#roiLossBar');
+  if (ratioTag) ratioTag.textContent = `${roi_multiple}×-es havi megtérülés`;
+  if (lossBar) {
+    const lossShare = Math.min(88, Math.max(18, (monthly_lost_revenue / (monthly_lost_revenue + monthly_fee)) * 100));
+    lossBar.style.width = lossShare.toFixed(1) + '%';
+  }
+  const dotsWrap = $('#paybackDots');
+  if (dotsWrap) {
+    const shownDots = Math.min(payback_clients, 10);
+    let dotsHtml = '';
+    for (let k = 0; k < shownDots; k++) {
+      dotsHtml += `<span class="p-dot" title="${k + 1}. megmentett megrendelés"></span>`;
+    }
+    if (payback_clients > 10) {
+      dotsHtml += `<span class="p-dot extra">+${payback_clients - 10}</span>`;
+    }
+    dotsWrap.innerHTML = dotsHtml;
+  }
+
+  /* Élő adatok átadása a Three.js jelenetnek */
+  window.__hero3dState.calc = {
+    missed: missed_calls_per_week,
+    avg: avg_order_value,
+    conv: conversion_rate,
+    monthlyLost: Math.round(monthly_lost_revenue),
+    yearlyLost: Math.round(yearly_lost_revenue),
+    paybackClients: payback_clients,
+    roiMultiple: roi_multiple
+  };
+
   return { missed_calls_per_week, avg_order_value, conversion_rate, monthly_lost_revenue: Math.round(monthly_lost_revenue), yearly_lost_revenue: Math.round(yearly_lost_revenue) };
 }
-$$('.sliders input').forEach(i => i.addEventListener('input', calc));
+
+$$('.sliders input').forEach(i => i.addEventListener('input', () => {
+  $$('.preset-btn').forEach(b => b.classList.remove('is-active'));
+  calc();
+}));
+
+$$('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+  $$('.preset-btn').forEach(b => b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  inp('missed_calls_per_week').value = btn.dataset.missed;
+  inp('avg_order_value').value = btn.dataset.avg;
+  inp('conversion_rate').value = btn.dataset.conv;
+  calc();
+}));
 calc();
+
+/* ---------- Kinek ideális kártyák → 3D iparági pillér kiemelése ---------- */
+$$('#industries .card').forEach((card, idx) => {
+  const activate = () => {
+    window.__hero3dState.activeIndustry = idx;
+    $$('#industries .card').forEach((c, j) => c.classList.toggle('is-active', j === idx));
+  };
+  const deactivate = () => {
+    if (window.__hero3dState.activeIndustry === idx) window.__hero3dState.activeIndustry = -1;
+    card.classList.remove('is-active');
+  };
+  card.addEventListener('pointerenter', activate);
+  card.addEventListener('focusin', activate);
+  card.addEventListener('pointerleave', deactivate);
+  card.addEventListener('focusout', deactivate);
+});
 
 /* ---------- Űrlap ---------- */
 const form = $('#form'), submitBtn = $('#submitBtn'), formErr = $('#formErr');
@@ -104,15 +251,28 @@ const rules = {
   preferred_time: () => form.preferred_time.value ? '' : 'Kérjük, válaszd ki, mikor hívhatunk vissza.',
   gdpr_consent: () => form.gdpr_consent.checked ? '' : 'Az adatkezelési tájékoztató elfogadása kötelező.'
 };
+function updateFormProgress() {
+  const keys = Object.keys(rules);
+  let validCount = 0;
+  keys.forEach(k => {
+    const val = (k === 'preferred_time' || k === 'gdpr_consent') ? '' : (form[k] ? form[k].value : '');
+    if (!rules[k](val)) validCount++;
+  });
+  window.__hero3dState.formProgress = validCount / keys.length;
+}
 function check(name) {
   const msg = rules[name](name === 'preferred_time' || name === 'gdpr_consent' ? '' : form[name].value);
   $(`.err[data-for="${name}"]`).textContent = msg;
   const f = form[name]; if (f && f.setAttribute) f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  updateFormProgress();
   return !msg;
 }
 Object.keys(rules).forEach(n => {
   const f = form[n]; if (!f) return;
-  (f.length && f[0] && f[0].type === 'radio' ? [...f] : [f]).forEach(el => el.addEventListener(el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'blur', () => check(n)));
+  (f.length && f[0] && f[0].type === 'radio' ? [...f] : [f]).forEach(el => {
+    el.addEventListener(el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'blur', () => check(n));
+    el.addEventListener('input', updateFormProgress);
+  });
 });
 form.addEventListener('submit', async e => {
   e.preventDefault(); formErr.textContent = '';
@@ -132,6 +292,7 @@ form.addEventListener('submit', async e => {
       const res = await fetch(C.FORM_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
     } else { console.info('FORM_WEBHOOK_URL nincs beállítva, szimulált beküldés:', payload); await new Promise(r => setTimeout(r, 900)); }
+    window.__hero3dState.formProgress = 1;
     showConfirm(payload);
   } catch (err) {
     submitBtn.disabled = false; submitBtn.classList.remove('loading'); submitBtn.textContent = 'Küldés';
@@ -199,13 +360,18 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(ini
   requestAnimationFrame(loop);
 })();
 
-/* ---------- Mátrix: oszlop kiemelése egérrel ---------- */
+/* ---------- Mátrix: oszlop kiemelése egérrel + 3D pódium szinkron ---------- */
 const mt = $('#matrix');
 mt.addEventListener('mouseover', e => {
   const c = e.target.closest('td,th'); if (!c) return;
-  const i = c.cellIndex; [...mt.rows].forEach(r => [...r.cells].forEach((x, k) => x.classList.toggle('hl', i > 0 && k === i)));
+  const i = c.cellIndex;
+  window.__hero3dState.activePkgCol = i > 0 ? i : 0;
+  [...mt.rows].forEach(r => [...r.cells].forEach((x, k) => x.classList.toggle('hl', i > 0 && k === i)));
 });
-mt.addEventListener('mouseleave', () => $$('.hl', mt).forEach(x => x.classList.remove('hl')));
+mt.addEventListener('mouseleave', () => {
+  window.__hero3dState.activePkgCol = 0;
+  $$('.hl', mt).forEach(x => x.classList.remove('hl'));
+});
 
 /* ---------- Finom interakciók (csak egérrel, megőrizve az off-grid eltolást) ---------- */
 if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -231,6 +397,7 @@ if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     });
   });
 }
+
 
 /* ---------- 3D hero (Three.js), több betöltési úttal és tartalékkal ---------- */
 (() => {

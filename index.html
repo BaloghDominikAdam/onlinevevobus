@@ -19,7 +19,7 @@
 <a class="skip" href="#fo">Ugrás a tartalomhoz</a>
 <div class="progress"></div>
 
-<!-- Teljes oldalas, görgetésre reagáló 3D háttér -->
+<!-- Teljes oldalas, témához igazodó 3D háttér -->
 <div class="page-bg" id="stage" aria-hidden="true"><canvas></canvas></div>
 
 <header class="top">
@@ -44,7 +44,7 @@
   </div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>Szerezz havi <span class="hl">5–15 új megrendelést</span> telefonálgatás nélkül</h1>
+      <h1 id="hero-tagline" class="hero-tagline">Szerezz havi <span class="hl">5–15 új megrendelést</span> telefonálgatás nélkül</h1>
     </div>
   </div>
   <a href="#elonyok" class="scroll-cue" aria-label="Görgess lejjebb a tartalomhoz">
@@ -76,7 +76,7 @@
   <div class="wrap stats glass rv">
     <div><b data-count="7">0</b><span>munkanap az élő átadásig</span></div>
     <div><b data-count="24">0</b><span>órában fogadja az érdeklődőket</span></div>
-    <div><b data-count="0">0</b><span>hónap hűségidő, bármikor lemondható</span></div>
+    <div><b data-count="0">0</b><span>hónap hűségidő</span></div>
     <div><b data-count="50" data-suffix="%">0</b><span>fizetés csak kész átadáskor</span></div>
   </div>
 </section>
@@ -87,6 +87,13 @@
     <p class="sub rv" id="kalkulator">Számold ki a saját számaiddal, mennyi bevételt veszítesz havonta a nem fogadott hívásokon.</p>
     <div class="calc glass rv">
       <div class="sliders">
+        <div class="presets" role="group" aria-label="Iparági gyorsbeállítások">
+          <span class="presets-lbl">Gyors iparági példa:</span>
+          <button type="button" class="preset-btn is-active" data-missed="3" data-avg="80000" data-conv="40">Klímaszerelő</button>
+          <button type="button" class="preset-btn" data-missed="5" data-avg="65000" data-conv="45">Autószerviz</button>
+          <button type="button" class="preset-btn" data-missed="4" data-avg="95000" data-conv="50">Magánrendelő</button>
+          <button type="button" class="preset-btn" data-missed="6" data-avg="35000" data-conv="35">Szépség / Edzés</button>
+        </div>
         <label>Hány hívást nem tudsz azonnal felvenni hetente munka közben? <output id="o_missed"></output>
           <input type="range" id="missed_calls_per_week" min="1" max="30" step="1" value="3"></label>
         <label>Mennyi egy átlagos megbízásod értéke? <output id="o_avg"></output>
@@ -99,7 +106,17 @@
         <div class="sum"><span id="monthly"></span> Ft</div>
         <p>Éves becsült elvesztett bevétel</p>
         <div class="sum sum-s"><span id="yearly"></span> Ft</div>
-        <p class="payback" id="payback" role="status"></p>
+        <div class="roi-meter" aria-hidden="true">
+          <div class="roi-labels">
+            <span>Rendszer havi díja: <b>24 900 Ft</b></span>
+            <span id="roiRatioTag"></span>
+          </div>
+          <div class="roi-track"><i class="roi-cost"></i><i class="roi-loss" id="roiLossBar"></i></div>
+        </div>
+        <div class="payback-box">
+          <p class="payback" id="payback" role="status"></p>
+          <div class="payback-dots" id="paybackDots" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -108,6 +125,7 @@
 <section id="hogyan" class="sec tint">
   <div class="wrap">
     <h2 class="rv">Hogyan működik</h2>
+    <div class="steps-rail" aria-hidden="true"><i class="steps-rail-fill" id="stepsRailFill"></i></div>
     <ol class="steps" id="steps"></ol>
   </div>
 </section>

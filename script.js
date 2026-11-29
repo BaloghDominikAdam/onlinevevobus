@@ -4,13 +4,20 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = n => Math.round(n).toLocaleString('hu-HU').replace(/\u00a0/g, ' ');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"' }[c]));
 
 /* ---------- Tartalom renderelése a CONFIG-ból ---------- */
+const ICONS = [
+  '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  '<path d="M3 13l2-5h14l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/>',
+  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+];
 $$('[data-brand]').forEach(el => el.textContent = C.BRAND);
-$('.logo').innerHTML = `${esc(C.BRAND.slice(0, 3))}<span>${esc(C.BRAND.slice(3))}</span>`;
+{ const m = C.BRAND.match(/^(.+?)([A-ZÁÉÍÓÖŐÚÜŰ].*)$/), cut = m ? m[1].length : 3;
+  $('.logo').innerHTML = `${esc(C.BRAND.slice(0, cut))}<span>${esc(C.BRAND.slice(cut))}</span>`; }
 $('#steps').innerHTML = C.steps.map(([t, d]) => `<li class="glass rv"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('');
-$('#industries').innerHTML = C.industries.map(([t, who, d]) => `<article class="card glass spot rv"><h3>${esc(t)}</h3><p class="who">${esc(who)}</p><p>${esc(d)}</p></article>`).join('');
+$('#industries').innerHTML = C.industries.map(([t, who, d], i) => `<article class="card glass spot rv"><span class="ic c${i % 4}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i % 4]}</svg></span><h3>${esc(t)}</h3><p class="who">${esc(who)}</p><p>${esc(d)}</p></article>`).join('');
 $('#faq').innerHTML = C.faq.map(([q, a]) => `<details class="glass rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 const yes = '<span class="yes" aria-hidden="true">✓</span><span class="vh">Tartalmazza</span>';
@@ -43,8 +50,20 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv').forEach(el => io.observe(el));
 
 /* Főcím: szavankénti belépő animáció */
-const h1 = $('h1'); h1.setAttribute('aria-label', h1.textContent);
-h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w" style="--i:${i}" aria-hidden="true">${esc(w)}</span>`).join(' ');
+const h1 = $('h1'); h1.setAttribute('aria-label', h1.textContent.trim());
+let wi = 0;
+const splitWords = node => [...node.childNodes].forEach(n => {
+  if (n.nodeType === 3) {
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.append(' '); return; }
+      const sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--i', wi++); sp.setAttribute('aria-hidden', 'true'); sp.textContent = t; frag.append(sp);
+    });
+    n.replaceWith(frag);
+  } else if (n.nodeType === 1) splitWords(n);
+});
+splitWords(h1);
 
 /* ---------- Veszteség-kalkulátor ---------- */
 const inp = id => $('#' + id);
@@ -146,7 +165,7 @@ function buildMarquee(el, items, dir, base) {
   const track = $('.track', el);
   const unit = items.map(t => `<span class="m-item">${esc(t)}</span><i class="m-dot"></i>`).join('');
   let html = unit; track.innerHTML = html;
-  while (track.scrollWidth < innerWidth * 1.5) { html += unit; track.innerHTML = html; }
+  for (let n = 0; track.scrollWidth < innerWidth * 1.5 && n < 12; n++) { html += unit; track.innerHTML = html; }
   const loopW = track.scrollWidth; track.innerHTML = html + html;
   let m = marquees.find(x => x.el === el);
   if (!m) {
@@ -188,30 +207,56 @@ mt.addEventListener('mouseover', e => {
 });
 mt.addEventListener('mouseleave', () => $$('.hl', mt).forEach(x => x.classList.remove('hl')));
 
-/* ---------- Finom interakciók (csak egérrel, mozgáskorlátozás nélkül) ---------- */
+/* ---------- Finom interakciók (csak egérrel, megőrizve az off-grid eltolást) ---------- */
 if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const ring = $('.ring'); let rx = 0, ry = 0, tx = 0, ty = 0;
-  addEventListener('pointermove', e => {
-    tx = e.clientX; ty = e.clientY; ring.classList.add('on');
-    ring.classList.toggle('big', !!e.target.closest('a,button,summary,label,input,select,.marquee'));
-    const r = document.documentElement.style;
-    r.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); r.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => ring.classList.remove('on'));
-  (function f() { rx += (tx - rx) * .18; ry += (ty - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(f); })();
-  // mágneses gombok
   document.addEventListener('pointermove', e => {
     const b = e.target.closest('.btn'); if (!b) return;
     const r = b.getBoundingClientRect();
-    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3 - 2}px)`;
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .25 - 2}px)`;
   });
   document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('.btn'); if (b && !b.contains(e.relatedTarget)) b.style.transform = ''; });
-  // 3D dőlés a kártyákon
   $$('.card').forEach(el => {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transitionDelay = '0s'; el.style.transition = 'transform .1s'; el.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-4px)`;
+      const cs = getComputedStyle(el);
+      const ox = cs.getPropertyValue('--ox').trim() || '0px';
+      const oy = cs.getPropertyValue('--oy').trim() || '0px';
+      el.style.transitionDelay = '0s';
+      el.style.transition = 'transform .1s';
+      el.style.transform = `translate(${ox}, calc(${oy} - 5px)) perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
     });
-    el.addEventListener('pointerleave', () => { el.style.transition = 'transform .5s'; el.style.transform = ''; });
+    el.addEventListener('pointerleave', () => {
+      el.style.transition = 'transform .5s';
+      el.style.transform = '';
+    });
   });
 }
+
+/* ---------- 3D hero (Three.js), több betöltési úttal és tartalékkal ---------- */
+(() => {
+  const stage = $('#stage'); if (!stage) return;
+  const dev = /debug3d/.test(location.search) || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname);
+  const fallback = err => {
+    console.error('3D hero nem indult el, egyszerű változat jelenik meg:', err);
+    stage.replaceChildren(); stage.classList.add('ready');
+    if (dev) stage.insertAdjacentHTML('beforeend', `<p class="dbg">3D hiba: ${esc(String(err && err.message || err))}. Ellenőrizd, hogy a Three.min.js és a hero3d.js az index.html mellett van-e (részletek: F12, Console).</p>`);
+    const wrap = document.createElement('div'); wrap.className = 'bars2d';
+    for (let i = 0; i < 12; i++) { const b = document.createElement('i'); b.className = 'b2'; b.style.setProperty('--i', i); b.style.setProperty('--h', Math.pow(i / 11, 1.4).toFixed(2)); wrap.append(b); }
+    stage.append(wrap);
+  };
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src + ' nem tölthető be')); document.head.append(s); });
+  const chains = [
+    ['Three.min.js', 'hero3d.js'],
+    ['vendor/three.min.js', 'hero3d.js'],
+    ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', 'hero3d.js']
+  ];
+  let lastErr;
+  const tryChain = i => i >= chains.length ? Promise.reject(lastErr || new Error('3D fájlok nem találhatók'))
+    : chains[i].reduce((p, src) => p.then(() => load(src)), Promise.resolve())
+        .then(() => { if (typeof window.initHero3D !== 'function' || !window.THREE) throw new Error('hiányos 3D betöltés'); })
+        .catch(e => { lastErr = e; return tryChain(i + 1); });
+  tryChain(0).then(() => {
+    window.initHero3D(stage, { reduce, tags: [...document.querySelectorAll('.tag')] });
+    stage.classList.add('ready');
+  }).catch(fallback);
+})();

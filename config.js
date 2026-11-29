@@ -1,6 +1,6 @@
 // KÖZPONTI KONFIGURÁCIÓ – az árak, csomagok, funkciók, GYIK és demóadatok itt módosíthatók.
 window.CONFIG = {
-  BRAND: "Webműhely",
+  BRAND: "OnlineVevő",
   FORM_WEBHOOK_URL: "", // ← ide jön a webhook / API végpont. Üresen szimulált beküldés fut.
   PRIORITY_PRICE: 269000, // a veszteség-kalkulátor megtérülési számításához
   packages: [
@@ -55,20 +55,5 @@ window.CONFIG = {
     row2: ["Nincs hűségidő", "50% fizetés csak kész átadáskor", "Felmondáskor az oldal és a domain átadásra kerül", "Google Cégprofil teljes optimalizálás", "Azonnali e-mail és SMS értesítés", "Dupla foglalás elleni védelem", "Google Naptár szinkron", "Automatikus emlékeztetők a meg nem jelenések ellen"]
   },
   industryOptions: ["Klíma / Épületgépészet", "Autószerviz / Gumiszerviz", "Fogászat / Magánrendelő", "Szépségipar / Egészségmegőrzés", "Egyéb helyi szolgáltatás"],
-  timeOptions: ["Délelőtt (9–12)", "Délután (12–16)", "Késő délután (16–19)"],
-  // /demo (demo.html) iparági adatok; az ?ipar= paraméterrel választható
-  demo: {
-    klima: { title: "Klímaszerelés", services: [
-      ["Új telepítés", [[75000, 90000], [140000, 170000], [200000, 250000]]],
-      ["Karbantartás / tisztítás", [[15000, 20000], [28000, 36000], [40000, 55000]]],
-      ["Hibajavítás", [[12000, 35000], [20000, 55000], [30000, 80000]]],
-      ["Helyszíni felmérés", [[0, 0], [0, 0], [0, 0]]]
-    ], unit: "klíma" },
-    auto: { title: "Autószerviz", services: [
-      ["Olajcsere és szűrők", [[24000, 38000], [24000, 38000], [24000, 38000]]],
-      ["Műszaki vizsga felkészítés", [[18000, 30000], [18000, 30000], [18000, 30000]]],
-      ["Fék- és futóműjavítás", [[35000, 90000], [60000, 150000], [90000, 220000]]],
-      ["Hibakeresés, diagnosztika", [[0, 0], [0, 0], [0, 0]]]
-    ], unit: "munkafolyamat" }
-  }
+  timeOptions: ["Délelőtt (9–12)", "Délután (12–16)", "Késő délután (16–19)"]
 };

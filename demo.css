@@ -1,0 +1,25 @@
+.demo-hero{padding:3rem 0 1.5rem}
+.stars{display:inline-flex;align-items:center;gap:.5rem;padding:.4em 1em;border-radius:99px;margin-bottom:1rem;font-weight:600}
+.stars i{font-style:normal;color:#f5a524}
+.demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:start}
+.book{border-radius:22px;padding:1.8rem;margin-top:1.2rem}
+.dots{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.dots i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:.3s}.dots i.on{background:var(--accent)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.opts button,.slotgrid button{font:600 1rem var(--body);color:var(--ink);padding:.9em;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.2s}
+.opts button:hover,.slotgrid button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.opts button.on,.slotgrid button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.estimate{margin:1.2rem 0;padding:1rem;border-radius:14px;background:var(--accent-soft);font:800 1.5rem var(--head);text-align:center;animation:in .4s both}
+.estimate small{display:block;font:400 .85rem var(--body);color:var(--muted)}
+.slotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
+.slotgrid .day{grid-column:1/-1;color:var(--muted);font-weight:600;margin-top:.4rem}
+.slotgrid button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:.7rem}
+.nav2{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.2rem}
+.sms{margin-top:1rem;padding:1rem;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.quotes blockquote{margin:0}.quotes cite{display:block;margin-top:.6rem;font-weight:700;font-style:normal;color:var(--accent)}
+.notif{border-radius:22px;padding:1.4rem;min-height:9rem;margin-top:1.2rem}
+.notif>p{color:var(--muted);margin:0}.notif .note{margin:0;box-shadow:none;border:0;padding:0}
+@media (max-width:900px){.demo-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.opts,.quotes,.row2{grid-template-columns:1fr}.slotgrid{grid-template-columns:repeat(2,1fr)}}

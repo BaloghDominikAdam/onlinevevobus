@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0–24 Digitális Recepció helyi vállalkozásoknak | Webműhely</title>
+<meta name="description" content="Kulcsrakész 0–24-es digitális recepció és időpontfoglaló rendszer helyi szolgáltatóknak 7 munkanap alatt. Nincs hűségidő, 50% fizetés csak kész átadáskor.">
+<meta property="og:title" content="Havi 5–15 új megrendelés telefonálgatás nélkül">
+<meta property="og:description" content="0–24-es digitális recepció és időpontfoglaló rendszer helyi szolgáltatóknak.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080d1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d4af5f'/%3E%3Cpath d='M22 32l14 38 14-30 14 30 14-38' fill='none' stroke='%23080d1c' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#fo">Ugrás a tartalomhoz</a>
+<div class="progress"></div>
+<div class="ring" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap bar glass">
+    <a href="#" class="logo" data-brand></a>
+    <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <nav id="menu">
+      <a href="#hogyan">Hogyan működik</a>
+      <a href="#kalkulator">Veszteség-kalkulátor</a>
+      <a href="#csomagok">Csomagok és árak</a>
+      <a href="#gyik">GYIK</a>
+      <a href="#konzultacio" class="btn btn-small" data-pkg="consult">15 perces konzultáció foglalása</a>
+    </nav>
+  </div>
+</header>
+
+<main id="fo">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Szerezz havi 5–15 új megrendelést telefonálgatás nélkül — még akkor is, amikor épp munka közben vagy.</h1>
+      <p class="lead">Kulcsrakész 0–24-es digitális recepciót és időpontfoglaló rendszert építünk helyi szolgáltatóknak 7 munkanap alatt.</p>
+      <div class="cta">
+        <a href="#konzultacio" class="btn" data-pkg="sample">Kérek egy ingyenes 2 perces mintát a cégemre</a>
+        <a href="#csomagok" class="btn btn-ghost">Csomagok és árak megtekintése</a>
+      </div>
+      <ul class="trust">
+        <li class="glass">7 munkanapos átadás</li>
+        <li class="glass">50% fizetés csak kész átadáskor</li>
+        <li class="glass">Nincs hűségidő</li>
+      </ul>
+    </div>
+    <div class="notes" aria-hidden="true">
+      <div class="note glass"><small>Új foglalás · most</small><b>Kovács Péter</b><span>Klíma telepítés, 2 db · 2100 Gödöllő</span><em>Kedd 10:30 · +36 30 123 4567</em></div>
+      <div class="note glass"><small>Új foglalás · 12 perce</small><b>Szabó Anna</b><span>Karbantartás, tisztítás · 1138 Budapest</span><em>Szerda 13:00 · +36 20 555 0192</em></div>
+      <div class="note glass"><small>Új ajánlatkérés · éjjel 02:14</small><b>Nagy Gábor</b><span>Hibajavítás, sürgős · 2100 Gödöllő</span><em>Csütörtök 8:00 · +36 70 321 8844</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="marquee-sec" aria-label="Miért éri meg">
+  <ul class="vh" id="mSr"></ul>
+  <div class="marquee m1" aria-hidden="true"><div class="track"></div></div>
+  <div class="marquee m2" aria-hidden="true"><div class="track"></div></div>
+</section>
+
+<section class="stats-sec">
+  <div class="wrap stats glass rv">
+    <div><b data-count="7">0</b><span>munkanap az élő átadásig</span></div>
+    <div><b data-count="24">0</b><span>órában fogadja az érdeklődőket</span></div>
+    <div><b data-count="0">0</b><span>hónap hűségidő, bármikor lemondható</span></div>
+    <div><b data-count="50" data-suffix="%">0</b><span>fizetés csak kész átadáskor</span></div>
+  </div>
+</section>
+
+
+<section id="problema" class="sec">
+  <div class="wrap">
+    <h2 class="rv">Minden fel nem vett hívás elmegy a konkurenciához</h2>
+    <p class="sub rv" id="kalkulator">Számold ki a saját számaiddal, mennyi bevételt veszítesz havonta a nem fogadott hívásokon.</p>
+    <div class="calc glass rv">
+      <div class="sliders">
+        <label>Hány hívást nem tudsz azonnal felvenni hetente munka közben? <output id="o_missed"></output>
+          <input type="range" id="missed_calls_per_week" min="1" max="30" step="1" value="3"></label>
+        <label>Mennyi egy átlagos megbízásod értéke? <output id="o_avg"></output>
+          <input type="range" id="avg_order_value" min="15000" max="500000" step="5000" value="80000"></label>
+        <label>A visszahívások hány százalékából lesz végül megrendelés? <output id="o_conv"></output>
+          <input type="range" id="conversion_rate" min="10" max="80" step="5" value="40"></label>
+      </div>
+      <div class="total">
+        <p>Havi becsült elvesztett bevétel</p>
+        <div class="sum"><span id="monthly"></span> Ft</div>
+        <p>Éves becsült elvesztett bevétel</p>
+        <div class="sum sum-s"><span id="yearly"></span> Ft</div>
+        <p class="payback" id="payback" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hogyan" class="sec">
+  <div class="wrap">
+    <h2 class="rv">Hogyan működik</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="kinek" class="sec">
+  <div class="wrap">
+    <h2 class="rv">Kinek ideális?</h2>
+    <div class="grid2" id="industries"></div>
+    <p class="demo-link rv"><a class="btn btn-ghost" href="demo.html?ceg=Minta%20Kl%C3%ADma%20Kft.&varos=Gödöllő">Nézd meg az élő demót (klímaszerelő)</a></p>
+  </div>
+</section>
+
+<section id="csomagok" class="sec">
+  <div class="wrap">
+    <h2 class="rv">Csomagok és árak</h2>
+    <p class="sub rv">Három, egymásra épülő csomag. Az árak bruttó összegek. Az egyszeri díj 50%-át induláskor, 50%-át kész átadáskor fizeted, a havi díj bármikor lemondható.</p>
+    <div class="matrix-wrap glass rv"><table class="matrix" id="matrix"></table></div>
+  </div>
+</section>
+
+<section id="gyik" class="sec">
+  <div class="wrap narrow">
+    <h2 class="rv">Gyakori kérdések</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section id="konzultacio" class="sec">
+  <div class="wrap narrow">
+    <h2 class="rv">Kérj egy ingyenes, 2 perces személyre szabott mintát a cégedre, vagy foglalj 15 perces konzultációt</h2>
+    <div id="formArea" class="rv">
+    <form id="form" class="glass" novalidate>
+      <label>Név<input name="contact_name" id="contact_name" type="text" autocomplete="name"><span class="err" data-for="contact_name"></span></label>
+      <label>Cégnév<input name="company_name" id="company_name" type="text" autocomplete="organization"><span class="err" data-for="company_name"></span></label>
+      <label>Tevékenységi kör<select name="industry" id="industry"></select><span class="err" data-for="industry"></span></label>
+      <label>Telefonszám<input name="phone" id="phone" type="tel" autocomplete="tel" placeholder="+36 30 123 4567"><span class="err" data-for="phone"></span></label>
+      <label>E-mail cím<input name="email" id="email" type="email" autocomplete="email"><span class="err" data-for="email"></span></label>
+      <label>Érdeklődés tárgya<select name="selected_package" id="selected_package"></select></label>
+      <fieldset><legend>Mikor hívhatunk vissza?</legend><div class="radios" id="times"></div><span class="err" data-for="preferred_time"></span></fieldset>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="gdpr_consent" id="gdpr_consent"> <span>Elfogadom az <a href="adatkezeles.html">adatkezelési tájékoztatót</a>.</span></label>
+      <span class="err" data-for="gdpr_consent"></span>
+      <button class="btn" type="submit" id="submitBtn">Küldés</button>
+      <p id="formErr" class="err big" role="alert"></p>
+    </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> <span data-brand></span>. Minden jog fenntartva.</span>
+    <span><a href="adatkezeles.html">Adatkezelés</a> · <a href="impresszum.html">Impresszum</a></span>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

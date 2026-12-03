@@ -19,9 +19,6 @@
 <a class="skip" href="#fo">Ugrás a tartalomhoz</a>
 <div class="progress"></div>
 
-<!-- Teljes oldalas, témához igazodó 3D háttér -->
-<div class="page-bg" id="stage" aria-hidden="true"><canvas></canvas></div>
-
 <header class="top">
   <div class="wrap bar glass">
     <a href="#" class="logo" data-brand></a>
@@ -38,6 +35,9 @@
 
 <main id="fo">
 <section class="hero" id="hero">
+  <!-- Csak a Hero szekcióban megjelenő 3D háttér -->
+  <div class="page-bg" id="stage" aria-hidden="true"><canvas></canvas></div>
+
   <div class="hero-tags" aria-hidden="true">
     <div class="tag tag-now"><span>A vállalkozásod most</span><i class="pin"></i></div>
     <div class="tag tag-pot"><span>A vállalkozásod potenciálja</span><i class="pin"></i></div>
@@ -66,10 +66,10 @@
   </div>
 </section>
 
-<section class="marquee-sec" aria-label="Miért éri meg">
+<section class="marquee-sec" hidden style="display:none" aria-hidden="true">
   <ul class="vh" id="mSr"></ul>
-  <div class="marquee m1" aria-hidden="true"><div class="track"></div></div>
-  <div class="marquee m2" aria-hidden="true"><div class="track"></div></div>
+  <div class="marquee m1"><div class="track"></div></div>
+  <div class="marquee m2"><div class="track"></div></div>
 </section>
 
 <section class="stats-sec">
@@ -125,7 +125,7 @@
 <section id="hogyan" class="sec tint">
   <div class="wrap">
     <h2 class="rv">Hogyan működik</h2>
-    <div class="steps-rail" aria-hidden="true"><i class="steps-rail-fill" id="stepsRailFill"></i></div>
+    <!-- <div class="steps-rail" aria-hidden="true"><i class="steps-rail-fill" id="stepsRailFill"></i></div> -->
     <ol class="steps" id="steps"></ol>
   </div>
 </section>
@@ -141,7 +141,10 @@
   <div class="wrap">
     <h2 class="rv">Csomagok és árak</h2>
     <p class="sub rv">Három, egymásra épülő csomag. Az árak bruttó összegek. Az egyszeri díj 50%-át induláskor, 50%-át kész átadáskor fizeted, a havi díj bármikor lemondható.</p>
+    <!-- Asztali összehasonlító mátrix -->
     <div class="matrix-wrap glass rv"><table class="matrix" id="matrix"></table></div>
+    <!-- Mobil és tablet kártyás nézet -->
+    <div class="pkg-cards" id="pkgCards"></div>
   </div>
 </section>
 
@@ -192,6 +195,39 @@
   </div>
 </footer>
 <script src="config.js"></script>
+<script>
+// Mobil/tablet csomagkártyák felépítése közvetlenül a CONFIG-ból
+(function () {
+  const wrap = document.getElementById('pkgCards');
+  const cfg = window.CONFIG;
+  if (!wrap || !cfg) return;
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+
+  wrap.innerHTML = cfg.packages.map((p, idx) => {
+    const items = cfg.features
+      .filter(f => f[1][idx])
+      .map(f => `<li><span class="pkg-chk" aria-hidden="true">✓</span><span>${f[0]}</span></li>`)
+      .join('');
+    const showSub = p.sub && (!p.featured || p.sub.toLowerCase() !== 'ajánlott');
+
+    return `
+      <article class="pkg-card glass rv${p.featured ? ' is-featured' : ''}" style="--d:${idx * 0.08}s">
+        ${p.featured ? '<span class="pkg-badge">Ajánlott</span>' : ''}
+        <header class="pkg-head">
+          <h3>${p.name}</h3>
+          ${showSub ? `<p class="pkg-sub">${p.sub}</p>` : ''}
+          <div class="pkg-price">
+            <div class="pkg-setup"><b>${fmt(p.setup)} Ft</b> <span>egyszeri díj</span></div>
+            <div class="pkg-monthly">+ ${fmt(p.monthly)} Ft / hó</div>
+          </div>
+        </header>
+        <ul class="pkg-list">${items}</ul>
+        <a href="#konzultacio" class="btn${p.featured ? '' : ' btn-ghost'} pkg-cta" data-pkg="${p.id}">Csomag kiválasztása</a>
+      </article>
+    `;
+  }).join('');
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>

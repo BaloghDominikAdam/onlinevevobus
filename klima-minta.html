@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klímaszerelés és karbantartás | Élő minta</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Felső OnlineVevő bemutató és csomagváltó sáv */
+  .demo-bar{position:sticky;top:0;z-index:75;background:#0b1020;color:#fff;padding:.58rem 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.84rem}
+  .demo-bar-in{display:flex;align-items:center;justify-content:space-between;gap:.65rem 1rem;flex-wrap:wrap}
+  .demo-left{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .demo-tag{display:inline-flex;align-items:center;gap:.4rem;padding:.24em .72em;border-radius:999px;background:rgba(47,84,235,.32);border:1px solid rgba(96,165,250,.45);color:#dbeafe;font:700 .72rem var(--head);letter-spacing:.03em;text-transform:uppercase}
+  .demo-tag i{width:7px;height:7px;border-radius:50%;background:#60a5fa}
+  .pkg-switch{display:inline-flex;background:rgba(255,255,255,.08);padding:3px;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+  .pkg-sw-btn{background:none;border:0;color:#cbd5e1;font:600 .76rem var(--head);padding:.34em .75em;border-radius:7px;cursor:pointer;transition:.18s}
+  .pkg-sw-btn:hover{color:#fff}
+  .pkg-sw-btn.is-on{background:var(--accent);color:#fff}
+  .demo-right{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .demo-ghost{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:.8rem;padding:.38em .75em;border-radius:9px;border:1px solid rgba(255,255,255,.2)}
+  .demo-ghost:hover{color:#fff;border-color:#fff}
+
+  /* Prémium élő Szezon-kapcsoló sáv */
+  .season-bar{background:color-mix(in srgb,var(--accent) 11%,white);border-bottom:1px solid color-mix(in srgb,var(--accent) 24%,white);padding:.52rem 0;font-size:.84rem}
+  .season-bar-in{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap}
+  .season-status{display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--ink)}
+  .season-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+  .season-ctrl{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+  .season-ctrl span{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .s-mode-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .76rem var(--head);padding:.26em .65em;border-radius:999px;cursor:pointer}
+  .s-mode-btn.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Céges navigáció */
+  .biz-nav{position:sticky;top:46px;z-index:55;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .biz-nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+  .biz-id{display:flex;align-items:center;gap:.72rem;text-decoration:none;color:var(--ink);min-width:0}
+  .biz-logo{width:40px;height:40px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 1rem var(--head);flex-shrink:0}
+  .biz-name{display:block;font:800 1.06rem/1.15 var(--head);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .biz-sub{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .biz-links{display:flex;align-items:center;gap:1.1rem}
+  .biz-links a:not(.btn){color:var(--muted);text-decoration:none;font-weight:500;font-size:.9rem;white-space:nowrap}
+  .biz-links a:not(.btn):hover{color:var(--ink)}
+  .biz-burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;position:relative;flex-shrink:0}
+  .biz-burger i{position:absolute;left:9px;right:9px;height:2px;background:var(--ink);transition:.2s}
+  .biz-burger i:first-child{top:15px}.biz-burger i:last-child{top:25px}
+  .biz-burger[aria-expanded=true] i:first-child{top:20px;transform:rotate(45deg)}
+  .biz-burger[aria-expanded=true] i:last-child{top:20px;transform:rotate(-45deg)}
+
+  /* Hero */
+  .k-hero{padding:clamp(2.4rem,6vw,4.3rem) 0 clamp(2rem,4vw,3rem)}
+  .k-hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:2rem;align-items:center}
+  .k-hero-grid.is-single{grid-template-columns:1fr;max-width:740px;margin:0 auto;text-align:center}
+  .k-hero-grid.is-single .k-hero-p{margin-left:auto;margin-right:auto}
+  .k-hero-grid.is-single .k-hero-btns,.k-hero-grid.is-single .k-badges{justify-content:center}
+
+  .hero-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+  .k-hero-grid.is-single .hero-pills{justify-content:center}
+  .k-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.38em .95em;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,white);border:1px solid color-mix(in srgb,var(--accent) 26%,white);color:var(--accent);font:700 .82rem var(--head)}
+  .g-rating-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.38em .9em;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 .8rem var(--head);color:var(--ink)}
+  .g-rating-pill b{color:#f59e0b}
+
+  .k-hero h1{font-size:clamp(1.85rem,4.2vw,3.05rem);margin-bottom:.45em}
+  .k-hero-p{color:var(--muted);font-size:1.05rem;max-width:49ch;margin-bottom:1.45rem}
+  .k-hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .k-badges{display:flex;flex-wrap:wrap;gap:.55rem .95rem;font-size:.85rem;font-weight:600;color:var(--ink)}
+  .k-badges b{color:var(--accent)}
+
+  .hero-side-card{border-radius:22px;padding:1.6rem;display:grid;gap:1rem}
+  .hero-side-card h3{margin:0;font-size:1.12rem}
+  .mini-steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+  .mini-steps li{display:flex;gap:.75rem;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+  .mini-steps b{flex:none;width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,white);color:var(--accent);display:grid;place-items:center;font:800 .82rem var(--head);margin-top:.1em}
+  .mini-steps strong{display:block;color:var(--ink);font-weight:700}
+  .hero-stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;padding-top:.85rem;border-top:1px solid var(--line)}
+  .hero-stat-row div b{display:block;font:800 1.35rem var(--head);color:var(--accent);letter-spacing:-.03em}
+  .hero-stat-row div span{font-size:.8rem;color:var(--muted)}
+
+  /* Szolgáltatások szekció */
+  .srv-overview{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+  .srv-ov-card{border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+  .srv-ov-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.45rem}
+  .srv-ov-price{font:700 .82rem var(--head);color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,white);padding:.28em .7em;border-radius:999px;white-space:nowrap}
+  .srv-ov-card p{margin:0;color:var(--muted);font-size:.94rem}
+  .srv-ov-link{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);font:700 .9rem var(--head);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+  .srv-ov-link:hover{text-decoration:underline}
+
+  /* Prémium: Előtte-Utána Referencia Galéria */
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .ba-card{border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .ba-visual{display:grid;grid-template-columns:1fr 1fr;min-height:132px;border-bottom:1px solid var(--line)}
+  .ba-half{padding:.9rem;display:flex;flex-direction:column;justify-content:space-between;font-size:.8rem;line-height:1.35}
+  .ba-before{background:#f1f5f9;color:#475569;border-right:1px dashed #cbd5e1}
+  .ba-after{background:color-mix(in srgb,var(--accent) 10%,white);color:var(--ink)}
+  .ba-tag{display:inline-block;align-self:flex-start;font:800 .68rem var(--head);text-transform:uppercase;letter-spacing:.04em;padding:.2em .55em;border-radius:6px;margin-bottom:.4rem}
+  .ba-before .ba-tag{background:#e2e8f0;color:#334155}
+  .ba-after .ba-tag{background:var(--accent);color:#fff}
+  .ba-body{padding:1.25rem}
+  .ba-body h3{font-size:1.02rem;margin-bottom:.35rem}
+  .ba-body p{margin:0;font-size:.88rem;color:var(--muted)}
+
+  /* Prémium: Klímamárka összehasonlító */
+  .brand-table-wrap{overflow-x:auto;border-radius:18px}
+  .brand-table{width:100%;border-collapse:collapse;min-width:620px;font-size:.92rem}
+  .brand-table th,.brand-table td{padding:1rem 1.15rem;text-align:left;border-bottom:1px solid var(--line)}
+  .brand-table th{font:700 .86rem var(--head);background:rgba(255,255,255,.9);color:var(--ink)}
+  .brand-table tr:last-child td{border-bottom:0}
+  .brand-table td strong{color:var(--accent)}
+
+  /* Kalkulátor / Foglaló doboz */
+  .wiz-box{max-width:880px;margin:0 auto;border-radius:24px;padding:clamp(1.3rem,3.5vw,2.2rem)}
+  .wiz-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.6rem}
+  .wiz-tab{display:flex;align-items:center;gap:.6rem;padding:.65rem .85rem;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--muted);font:600 .85rem/1.25 var(--head)}
+  .wiz-tab i{font-style:normal;width:26px;height:26px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;background:#e2e8f0;color:var(--ink);font-weight:800;font-size:.82rem}
+  .wiz-tab.is-active{border-color:var(--accent);background:#fff;color:var(--ink);box-shadow:0 10px 24px -16px rgba(11,16,32,.25)}
+  .wiz-tab.is-active i{background:var(--accent);color:#fff}
+  .wiz-tab.is-done{border-color:color-mix(in srgb,var(--accent) 38%,white);color:var(--ink)}
+  .wiz-tab.is-done i{background:color-mix(in srgb,var(--accent) 16%,white);color:var(--accent)}
+
+  .srv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem;margin-bottom:1.35rem}
+  .srv-btn{text-align:left;cursor:pointer;padding:1.05rem 1.15rem;border-radius:16px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:.28rem;transition:.18s}
+  .srv-btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .srv-btn.is-sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,white);box-shadow:0 12px 26px -18px rgba(11,16,32,.3)}
+  .srv-btn strong{font:700 1rem/1.3 var(--head);color:var(--ink)}
+  .srv-btn span{font-size:.85rem;line-height:1.4;color:var(--muted)}
+  .srv-btn em{font-style:normal;font:700 .84rem var(--head);color:var(--accent);margin-top:.2rem}
+
+  .opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.3rem}
+  .opt-col{display:grid;gap:.45rem}
+  .opt-col > span{font:700 .88rem var(--head);color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chip{font:600 .84rem var(--body);padding:.52em .86em;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.16s}
+  .chip:hover{border-color:var(--accent)}
+  .chip.is-sel{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .prem-box{padding:1rem 1.15rem;border-radius:16px;background:rgba(255,255,255,.85);border:1px dashed color-mix(in srgb,var(--accent) 45%,white);margin-bottom:1.3rem}
+  .prem-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem;flex-wrap:wrap}
+  .prem-head strong{font:700 .9rem var(--head)}
+  .prem-tag{font:700 .72rem var(--head);padding:.2em .65em;border-radius:999px;background:var(--amber);color:#2a1a00}
+
+  .price-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;padding:1.15rem 1.35rem;border-radius:16px;background:color-mix(in srgb,var(--accent) 10%,white);border:1px solid color-mix(in srgb,var(--accent) 28%,white)}
+  .price-bar small{display:block;font-size:.82rem;font-weight:600;color:var(--muted)}
+  .price-bar b{font:800 clamp(1.35rem,3vw,1.85rem) var(--head);letter-spacing:-.03em;color:var(--accent)}
+  .price-inc{font-size:.82rem;color:var(--muted);max-width:38ch;line-height:1.45}
+
+  .days{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin-bottom:1.1rem}
+  .day-card{padding:.75rem .45rem;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:center}
+  .day-card:hover{border-color:var(--accent)}
+  .day-card.is-sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,white)}
+  .day-card small{display:block;font-size:.75rem;color:var(--muted);font-weight:600}
+  .day-card strong{display:block;font:800 .95rem var(--head);color:var(--ink);margin-top:.15rem}
+
+  .slots{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-bottom:1.3rem}
+  .slot-card{padding:.78rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 .9rem var(--head);color:var(--ink);cursor:pointer;text-align:center}
+  .slot-card:hover{border-color:var(--accent)}
+  .slot-card.is-sel{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .wiz-foot{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1.35rem;flex-wrap:wrap}
+  .wiz-foot .btn{min-width:195px}
+  .recap{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:.95rem 1.1rem;border-radius:14px;background:#f8fafc;border:1px solid var(--line);margin-bottom:1.1rem;font-size:.9rem}
+  .recap span{color:var(--muted)} .recap b{color:var(--ink)}
+
+  /* Vállalkozói értesítés kártya */
+  .owner-box{margin-top:1.5rem;padding:1.35rem;border-radius:18px;background:#0b1020;color:#fff;border:1px solid rgba(255,255,255,.12)}
+  .owner-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem}
+  .owner-top span{font:700 .78rem var(--head);text-transform:uppercase;letter-spacing:.04em;color:#93c5fd}
+  .owner-box .note{background:#fff;color:var(--ink);opacity:1;animation:none}
+  .sms-sim{margin-top:.75rem;padding:.78rem .95rem;border-radius:12px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-size:.84rem;line-height:1.45}
+  .sms-sim.is-yearly{background:rgba(96,165,250,.15);border-color:rgba(96,165,250,.38);color:#dbeafe}
+  .owner-close{margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .owner-close p{margin:0;font-size:.92rem;color:#cbd5e1;max-width:44ch}
+
+  /* Vélemények & Miért minket & Kiszállási körzetek */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem}
+  .why-card{border-radius:18px;padding:1.4rem}
+  .why-card p{margin:0;color:var(--muted);font-size:.92rem}
+
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .rev-card{border-radius:18px;padding:1.45rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+  .rev-stars{color:#f59e0b;font-size:1rem;letter-spacing:2px;margin-bottom:.4rem}
+  .rev-card p{margin:0;color:var(--ink);font-size:.94rem;line-height:1.55}
+  .rev-author strong{display:block;font:700 .9rem var(--head)}
+  .rev-author span{font-size:.8rem;color:var(--muted)}
+  .rev-note{font-size:.8rem;color:var(--muted);margin-top:.9rem}
+
+  .area-box{border-radius:20px;padding:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+  .area-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .area-tag{padding:.42em .85em;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 .85rem var(--head);color:var(--ink)}
+  .area-tag b{color:var(--accent)}
+
+  @media (max-width:960px){
+    .k-hero-grid,.area-box{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .rev-grid,.ba-grid{grid-template-columns:1fr}
+    .biz-burger{display:block}
+    .biz-links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.2rem 1rem;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 36px -20px rgba(11,16,32,.25)}
+    .biz-links.open{display:flex}
+    .biz-links a:not(.btn){padding:.8rem .2rem;border-bottom:1px solid var(--line)}
+    .biz-links .btn{margin-top:.8rem;width:100%}
+  }
+  @media (max-width:760px){
+    .biz-nav{top:0}
+    .demo-bar{position:static}
+    .srv-overview,.wiz-nav,.srv-list,.opt-grid,.why-grid{grid-template-columns:1fr}
+    .days{grid-template-columns:repeat(3,1fr)}
+    .slot-grid{grid-template-columns:1fr}
+    .wiz-foot .btn{width:100%}
+  }
+  @media (max-width:460px){
+    .days{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- Felső OnlineVevő bemutató sáv (csomagváltóval) -->
+<div class="demo-bar">
+  <div class="wrap demo-bar-in">
+    <div class="demo-left">
+      <span class="demo-tag"><i></i> Élő minta</span>
+      <span id="ribbonInfo" style="color:#e2e8f0"></span>
+      <div class="pkg-switch" role="group" aria-label="Csomag előnézet váltása">
+        <button type="button" class="pkg-sw-btn" data-pkg-mode="alap">Alap (149e)</button>
+        <button type="button" class="pkg-sw-btn is-on" data-pkg-mode="ajanlott">Ajánlott (229e)</button>
+        <button type="button" class="pkg-sw-btn" data-pkg-mode="premium">Prémium (349e)</button>
+      </div>
+    </div>
+    <div class="demo-right">
+      <a href="klima-generator.html" class="demo-ghost">Minta szerkesztése</a>
+      <a href="index.html#konzultacio" id="topActivateBtn" class="btn btn-small">Ezt kérem a cégemnek</a>
+    </div>
+  </div>
+</div>
+
+<!-- Prémium: Évi 3x Szezon-kapcsoló élő előnézeti sáv -->
+<div class="season-bar" id="seasonBar" hidden>
+  <div class="wrap season-bar-in">
+    <div class="season-status">
+      <span class="season-dot"></span>
+      <span id="seasonLeadText">Aktuális előjegyzés: Telepítés 10–14 napon belül · Tisztítás 4 napon belül</span>
+    </div>
+    <div class="season-ctrl">
+      <span>Szezon-előnézet:</span>
+      <button type="button" class="s-mode-btn is-on" data-season="nyar">Nyári telepítés</button>
+      <button type="button" class="s-mode-btn" data-season="tavasz">Tavaszi tisztítás</button>
+      <button type="button" class="s-mode-btn" data-season="osz">Őszi fűtés &amp; H-tarifa</button>
+    </div>
+  </div>
+</div>
+
+<!-- Céges navigációs sáv -->
+<header class="biz-nav">
+  <div class="wrap biz-nav-in">
+    <a href="#" class="biz-id">
+      <span class="biz-logo" id="bizLogo">KM</span>
+      <span>
+        <span class="biz-name" id="bizName">HidegMester Klíma Kft.</span>
+        <span class="biz-sub" id="bizSub">Budapest · F-gáz képesített klímaszerelés</span>
+      </span>
+    </a>
+    <button class="biz-burger" id="bizBurger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+    <nav class="biz-links" id="bizMenu">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#foglalo" id="navCalcLink">Irányár-kalkulátor</a>
+      <a href="#referenciak" data-min-tier="premium">Referenciák</a>
+      <a href="#miert" data-min-tier="ajanlott">Miért minket?</a>
+      <a href="#velemenyek" data-min-tier="ajanlott">Vélemények</a>
+      <a href="#gyik" data-min-tier="ajanlott">GYIK</a>
+      <a href="#foglalo" class="btn btn-small" id="navCtaBtn">Időpontfoglalás</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. BEVEZETŐ / HERO -->
+  <section class="k-hero">
+    <div class="wrap k-hero-grid" id="heroGrid">
+      <div>
+        <div class="hero-pills">
+          <span class="k-pill" id="cityBadge">Klímaszerelés és karbantartás · Budapest</span>
+          <span class="g-rating-pill" data-min-tier="premium"><b>★★★★★</b> 4.9 / 5 Google értékelés (68 vélemény)</span>
+        </div>
+        <h1 id="heroTitle">Megbízható klímaszerelés rejtett költségek nélkül</h1>
+        <p class="k-hero-p" id="heroDesc">Lakossági és irodai split klímák szakszerű telepítése, tisztítása és karbantartása rövid határidővel. Számolj előzetes irányárat fél perc alatt, vagy kérj visszahívást!</p>
+        <div class="k-hero-btns">
+          <a href="#foglalo" class="btn" id="heroMainCta">Irányár számítása és időpontfoglalás</a>
+          <a href="#szolgaltatasok" class="btn btn-ghost">Szolgáltatások és árak</a>
+        </div>
+        <div class="k-badges">
+          <span><b>✓</b> NKVH / F-gáz engedély</span>
+          <span><b>✓</b> Pormentes faláttörés</span>
+          <span><b>✓</b> Garanciális kivitelezés</span>
+        </div>
+      </div>
+
+      <!-- Csak Ajánlott és Prémium csomagban látható folyamatkártya -->
+      <aside class="hero-side-card glass" data-min-tier="ajanlott">
+        <h3>Hogyan zajlik a megrendelés?</h3>
+        <ol class="mini-steps">
+          <li><b>1</b><div><strong>Igény megadása 1 perc alatt</strong>Válaszd ki a munka típusát és az ingatlan adatait telefonálgatás nélkül.</div></li>
+          <li><b>2</b><div><strong>Gyors visszajelzés és egyeztetés</strong>Munkatársunk átnézi a paramétereket és megerősíti a pontos időpontot.</div></li>
+          <li><b>3</b><div><strong>Tiszta, garanciális telepítés</strong>Minden szükséges anyaggal érkezünk, és beüzemelve adjuk át a rendszert.</div></li>
+        </ol>
+        <div class="hero-stat-row">
+          <div><b>1–2 hét</b><span>átlagos telepítési határidő</span></div>
+          <div><b>3–5 év</b><span>teljes körű szerelési garancia</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. SZOLGÁLTATÁSOK -->
+  <section id="szolgaltatasok" class="sec tint">
+    <div class="wrap">
+      <h2>Szolgáltatásaink</h2>
+      <p class="sub" id="srvSub">Teljes körű klímatechnikai megoldások a felméréstől a rendszeres karbantartásig.</p>
+      <div class="srv-overview" id="srvOverview"></div>
+    </div>
+  </section>
+
+  <!-- 3. PRÉMIUM EXKLUZÍV: ELŐTTE–UTÁNA REFERENCIA GALÉRIA -->
+  <section id="referenciak" class="sec" data-min-tier="premium">
+    <div class="wrap">
+      <h2>Friss telepítéseink és munkáink</h2>
+      <p class="sub" id="baSub">Esztétikus kábelcsatornázás, rejtett csövezés és szakszerű fertőtlenítés valós helyszíneken.</p>
+      <div class="ba-grid" id="baGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. INTERAKTÍV KÖZPONTI BLOKK (ALAP ŰRLAP VS. 3 LÉPÉSES KALKULÁTOR) -->
+  <section id="foglalo" class="sec tint">
+    <div class="wrap">
+      <div style="text-align:center;max-width:650px;margin:0 auto 1.6rem">
+        <h2 id="wizSectionTitle" style="display:inline-block">Online irányár-kalkulátor és időpontfoglalás</h2>
+        <p id="wizSectionSub" style="color:var(--muted);margin:0">Válaszd ki a paramétereket, és azonnal látod a becsült költséget.</p>
+      </div>
+
+      <!-- ALAP CSOMAG NÉZET -->
+      <div id="basicModeBox" class="wiz-box glass" hidden>
+        <form id="basicForm" style="padding:0;margin:0;border:0;background:none;box-shadow:none" novalidate>
+          <label>Milyen klímás munkában segíthetünk?
+            <select id="bService"></select>
+          </label>
+          <label>Teljes név
+            <input type="text" id="bName" placeholder="Pl. Kiss Gábor" required>
+          </label>
+          <label>Telefonszám
+            <input type="tel" id="bPhone" placeholder="+36 30 123 4567" required>
+          </label>
+          <label>Település / kerület és rövid leírás
+            <input type="text" id="bNote" placeholder="Pl. 35 m²-es nappali, tégla lakás, jövő héten lenne ideális">
+          </label>
+          <p class="err" id="basicErr"></p>
+          <button type="submit" class="btn">Ingyenes visszahívás és ajánlat kérése</button>
+        </form>
+        <div id="basicDone" hidden></div>
+      </div>
+
+      <!-- AJÁNLOTT & PRÉMIUM CSOMAG NÉZET -->
+      <div id="wizardModeBox" class="wiz-box glass">
+        <div class="wiz-nav" role="tablist">
+          <div class="wiz-tab is-active" id="stepTab1"><i>1</i><span>Munka & irányár</span></div>
+          <div class="wiz-tab" id="stepTab2"><i>2</i><span>Időpont választása</span></div>
+          <div class="wiz-tab" id="stepTab3"><i>3</i><span>Adatok & visszaigazolás</span></div>
+        </div>
+
+        <!-- 1. LÉPÉS -->
+        <div id="pane1">
+          <h3 style="margin-bottom:.85rem">1. Milyen klímás munkára van szükséged?</h3>
+          <div class="srv-list" id="srvList"></div>
+
+          <div class="opt-grid">
+            <div class="opt-col">
+              <span id="sizeLabel">Helyiség mérete / teljesítményigény</span>
+              <div class="chips" id="sizeChips"></div>
+            </div>
+            <div class="opt-col">
+              <span>Ingatlan és szerelési körülmény</span>
+              <div class="chips" id="wallChips"></div>
+            </div>
+          </div>
+
+          <!-- Csak PRÉMIUM csomagban látható extra blokk -->
+          <div class="prem-box" id="premiumExtras" hidden>
+            <div class="prem-head">
+              <strong>Készülék kategória választása</strong>
+              <span class="prem-tag">Prémium kalkulátor funkció</span>
+            </div>
+            <div class="chips" id="brandChips"></div>
+          </div>
+
+          <div class="price-bar">
+            <div>
+              <small>Becsült tájékoztató irányár:</small>
+              <b id="livePrice">0 – 0 Ft</b>
+            </div>
+            <span class="price-inc" id="priceNote">Tartalmazza a 3 méteres alapszerelési csőszakaszt, a faláttörést, a vákuumozást és a garanciális beüzemelést.</span>
+          </div>
+
+          <div class="wiz-foot" style="justify-content:flex-end">
+            <button type="button" class="btn" id="nextTo2">Tovább az időpontválasztáshoz →</button>
+          </div>
+        </div>
+
+        <!-- 2. LÉPÉS -->
+        <div id="pane2" hidden>
+          <h3 style="margin-bottom:.35rem">2. Mikor lenne ideális a felmérés vagy a szerelés?</h3>
+          <p style="color:var(--muted);font-size:.92rem;margin-bottom:1rem">Válassz egy napot és idősávot — kollégánk telefonon vagy SMS-ben megerősíti az időpontot.</p>
+          <div class="days" id="dayList"></div>
+          <div class="slots" id="slotList"></div>
+          <div class="wiz-foot">
+            <button type="button" class="btn btn-ghost" id="prevTo1">← Vissza az irányárhoz</button>
+            <button type="button" class="btn" id="nextTo3">Tovább az adatokhoz →</button>
+          </div>
+        </div>
+
+        <!-- 3. LÉPÉS -->
+        <div id="pane3" hidden>
+          <h3 style="margin-bottom:.75rem">3. Hová küldjük az irányárat és a visszaigazolást?</h3>
+          <div class="recap" id="recapStrip"></div>
+
+          <form id="leadForm" style="padding:0;margin:0;border:0;background:none;box-shadow:none" novalidate>
+            <label>Teljes név<input type="text" id="fName" placeholder="Pl. Kiss Gábor" required></label>
+            <label>Telefonszám<input type="tel" id="fPhone" placeholder="+36 30 123 4567" required></label>
+            <label>Település / kerület és rövid megjegyzés<input type="text" id="fNote" placeholder="Pl. XI. kerület, 2. emelet, van lift..."></label>
+            <p class="err" id="formErr"></p>
+            <div class="wiz-foot">
+              <button type="button" class="btn btn-ghost" id="prevTo2">← Másik időpontot választok</button>
+              <button type="submit" class="btn">Időpont és irányár rögzítése</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- SIKERES FOGLALÁS + VÁLLALKOZÓI ELŐNÉZET -->
+        <div id="paneDone" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PRÉMIUM EXKLUZÍV: KLÍMAMÁRKA ÖSSZEHASONLÍTÓ -->
+  <section id="markak" class="sec" data-min-tier="premium">
+    <div class="wrap">
+      <h2>Melyik klímakategóriát érdemes választani?</h2>
+      <p class="sub">Segítünk kiválasztani az otthonodhoz és a pénztárcádhoz legjobban illő berendezést.</p>
+      <div class="brand-table-wrap glass">
+        <table class="brand-table">
+          <thead>
+            <tr>
+              <th>Kategória</th>
+              <th>Ajánlott márkák</th>
+              <th>Fűtési üzembiztonság</th>
+              <th>Zajszint / Komfort</th>
+              <th>Ideális felhasználás</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gazdaságos</strong></td>
+              <td>Midea, Aux, Polar</td>
+              <td>-15 °C külső hőmérsékletig</td>
+              <td>21–24 dB · Wi-Fi vezérlés</td>
+              <td>Nyári hűtés, átmeneti őszi-tavaszi rásegítő fűtés</td>
+            </tr>
+            <tr>
+              <td><strong>Középkategória</strong></td>
+              <td>Gree, Fisher, Sinclair</td>
+              <td>-20 / -22 °C-ig, H-tarifa kész</td>
+              <td>19–21 dB · csepptálca fűtés</td>
+              <td>Egész éves hűtés és főfűtés családi házba vagy lakásba</td>
+            </tr>
+            <tr>
+              <td><strong>Prémium japán</strong></td>
+              <td>Daikin, Mitsubishi, Fujitsu</td>
+              <td>-25 °C-ig kiemelkedő hatásfok</td>
+              <td>18–19 dB · szinte hangtalan</td>
+              <td>Hálószobákba és folyamatos téli fűtésre, 5+ év garanciával</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MIÉRT MINKET VÁLASSZ? (Ajánlott + Prémium) -->
+  <section id="miert" class="sec tint" data-min-tier="ajanlott">
+    <div class="wrap">
+      <h2 id="whyTitle">Miért minket választanak az ügyfelek?</h2>
+      <p class="sub">A klímaszerelés hosszú távra szól — nálunk a pontos érkezés és a tiszta munka alapfeltétel.</p>
+      <div class="why-grid">
+        <article class="why-card glass">
+          <span class="ic c0"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Hivatalos F-gáz engedély</h3>
+          <p>Minden telepítést regisztrált szakemberek végeznek, hivatalos telepítési tanúsítvánnyal és garanciával.</p>
+        </article>
+        <article class="why-card glass">
+          <span class="ic c2"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>Pormentes kivitelezés</h3>
+          <p>Ipari elszívóval és takarófóliával dolgozunk, így a lakásod ugyanolyan tiszta marad, mint érkezéskor.</p>
+        </article>
+        <article class="why-card glass">
+          <span class="ic c1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>
+          <h3>Előre kalkulálható árak</h3>
+          <p>Nincsenek utólagos meglepetések: már a felmérés előtt látod a várható költségeket.</p>
+        </article>
+        <article class="why-card glass">
+          <span class="ic c3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>Gyors határidők</h3>
+          <p>Szezonban is tartjuk a megbeszélt időpontokat, és nem hagyunk válasz nélkül egyetlen érdeklődőt sem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ÜGYFÉLVÉLEMÉNYEK (Ajánlott + Prémium) -->
+  <section id="velemenyek" class="sec" data-min-tier="ajanlott">
+    <div class="wrap">
+      <h2>Ügyfeleink mondták</h2>
+      <p class="sub" id="revSub">Valós visszajelzések elégedett megrendelőinktől.</p>
+      <div class="rev-grid" id="revGrid"></div>
+      <p class="rev-note">* Minta vélemények — élesítéskor a vállalkozásod valódi Google / Facebook értékelései kerülnek ide.</p>
+    </div>
+  </section>
+
+  <!-- 8. PRÉMIUM EXKLUZÍV: KISZÁLLÁSI KÖRZETEK ÉS HELYI SEO ALOLDALAK -->
+  <section id="korzetek" class="sec tint" data-min-tier="premium">
+    <div class="wrap">
+      <div class="area-box glass">
+        <div>
+          <span class="prem-tag" style="margin-bottom:.6rem;display:inline-block">Helyi Google lefedettség · Prémium</span>
+          <h3 id="areaTitle" style="font-size:1.35rem;margin-bottom:.45rem">Kiszállási körzetünk és környező települések</h3>
+          <p style="margin:0;color:var(--muted);font-size:.94rem">A Prémium csomagban 5–8 környező településre vagy kerületre is elkészítjük a külön keresőoptimalizált aloldalt, így a környékbeli Google-keresésekből is hozzátok érkeznek az ajánlatkérések.</p>
+        </div>
+        <div class="area-tags" id="areaTags"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GYAKORI KÉRDÉSEK (Ajánlott + Prémium) -->
+  <section id="gyik" class="sec" data-min-tier="ajanlott">
+    <div class="wrap narrow">
+      <h2>Gyakori kérdések a klímaszerelésről</h2>
+      <details class="glass">
+        <summary>Mennyi ideig tart egy split klíma felszerelése?</summary>
+        <p>Egy átlagos, 3 méteres csőhosszúságú oldalfali split klíma telepítése és vákuumozása általában 3–4 órát vesz igénybe.</p>
+      </details>
+      <details class="glass">
+        <summary>Nagy kosszal és falvéséssel jár a telepítés?</summary>
+        <p>A csövezés esztétikus kábelcsatornában fut, így csak egyetlen faláttörésre van szükség a kültéri egység felé, amelyet ipari porszívóval végzünk.</p>
+      </details>
+      <details class="glass">
+        <summary>Fűtésre is használhatom a klímát H-tarifával?</summary>
+        <p>Igen, a modern inverteres hőszivattyús klímák akár -15 / -20 °C-ig gazdaságosan fűtenek, és igény esetén segítünk a kedvezményes H-tarifa igényléséhez szükséges dokumentációban is.</p>
+      </details>
+      <details class="glass">
+        <summary>Milyen gyakran kell tisztíttatni a készüléket?</summary>
+        <p>Csak hűtésre használt klímánál évente egyszer (tavasszal), fűtésre is használt készüléknél évente kétszer ajánlott a vegyszeres mosás és fertőtlenítés a garancia megőrzése érdekében.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span id="footBiz">© 2026 HidegMester Klíma Kft. · Minden jog fenntartva.</span>
+    <span>Weboldal és 0–24 ügyfélfogadás: <a href="index.html"><strong>OnlineVevő</strong></a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  const ceg = (q.get('ceg') || 'HidegMester Klíma Kft.').trim();
+  const varos = (q.get('varos') || 'Budapest').trim();
+  const tel = (q.get('tel') || '').trim();
+  const szin = (q.get('szin') || '').trim();
+  const baseInstall = Math.max(45000, Math.min(180000, parseInt(q.get('alap'), 10) || 80000));
+  let pkgMode = ['alap', 'ajanlott', 'premium'].includes(q.get('csomag')) ? q.get('csomag') : 'ajanlott';
+  let seasonMode = 'nyar';
+
+  if (/^#[0-9a-fA-F]{6}$/.test(szin)) {
+    document.documentElement.style.setProperty('--accent', szin);
+    document.documentElement.style.setProperty('--accent-hi', szin);
+  }
+
+  function cityIn(c) {
+    const m = {
+      'budapest':'Budapesten','debrecen':'Debrecenben','szeged':'Szegeden','miskolc':'Miskolcon',
+      'pécs':'Pécsen','győr':'Győrben','nyíregyháza':'Nyíregyházán','kecskemét':'Kecskeméten',
+      'székesfehérvár':'Székesfehérváron','szombathely':'Szombathelyen','szolnok':'Szolnokon',
+      'érd':'Érden','tatabánya':'Tatabányán','sopron':'Sopronban','kaposvár':'Kaposváron',
+      'veszprém':'Veszprémben','békéscsaba':'Békéscsabán','zalaegerszeg':'Zalaegerszegen',
+      'eger':'Egerben','nagykanizsa':'Nagykanizsán','dunaújváros':'Dunaújvárosban',
+      'dunakeszi':'Dunakeszin','szigetszentmiklós':'Szigetszentmiklóson','gödöllő':'Gödöllőn',
+      'szentendre':'Szentendrén','vác':'Vácon'
+    };
+    return m[c.toLowerCase()] || `${c} területén`;
+  }
+
+  const fmt = n => String(Math.round(n / 1000) * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const locIn = cityIn(varos);
+
+  // Mobil menü
+  const burger = document.getElementById('bizBurger');
+  const menu = document.getElementById('bizMenu');
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    menu.classList.toggle('open', !open);
+  });
+  menu.addEventListener('click', e => {
+    if (e.target.tagName === 'A') {
+      burger.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('open');
+    }
+  });
+
+  // Cégadatok
+  document.title = `${ceg} — Klímaszerelés és karbantartás (${varos})`;
+  document.getElementById('ribbonInfo').textContent = `${ceg} (${varos})`;
+  document.getElementById('bizName').textContent = ceg;
+  document.getElementById('bizSub').textContent = `${varos} · F-gáz képesített klímaszerelés`;
+  document.getElementById('footBiz').textContent = `© ${new Date().getFullYear()} ${ceg} · ${varos} · Minden jog fenntartva.`;
+  document.getElementById('cityBadge').textContent = `Klímaszerelés és karbantartás · ${varos}`;
+  document.getElementById('srvSub').textContent = `Teljes körű klímatechnikai megoldások ${locIn} és vonzáskörzetében.`;
+  document.getElementById('whyTitle').textContent = `Miért a(z) ${ceg} csapatát választják?`;
+  document.getElementById('revSub').textContent = `Így értékelték ügyfeleink a(z) ${ceg} munkáját ${locIn}.`;
+  document.getElementById('areaTitle').textContent = `${varos} és környező településeinek kiszállási zónája`;
+
+  const initials = ceg.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'KM';
+  document.getElementById('bizLogo').textContent = initials;
+
+  function getActivateHref() {
+    return `index.html?ceg=${encodeURIComponent(ceg)}&varos=${encodeURIComponent(varos)}&csomag=${pkgMode}#konzultacio`;
+  }
+
+  // Előtte-Utána referenciák (Prémium)
+  const beforeAfterItems = [
+    {
+      before: 'Régi, sárgult és zajos on/off készülék, szabadon lógó vezetékekkel a nappali falán.',
+      after: 'Új 3,5 kW inverteres split klíma rejtett kábelcsatornában, pormentes fúrással.',
+      title: `Nappali klímacsere — ${varos}`,
+      desc: '3,5 óra alatt elvégzett csere és beüzemelés, régi készülék elszállításával.'
+    },
+    {
+      before: 'Elhanyagolt, gombás hőcserélő és kellemetlen szag bekapcsoláskor.',
+      after: 'Vegyszeres mosózsákos tisztítás, fertőtlenített mókuskerék és friss légáram.',
+      title: 'Tavaszi mélytisztítás és fertőtlenítés',
+      desc: '2 beltéri egység teljes körű átmosása 60 perc alatt, cseppvíz-próbával.'
+    },
+    {
+      before: 'Magas téli gázszámla, fűtésre alkalmatlan régi fűtőtestek.',
+      after: 'Fűtésre optimalizált klímarendszer H-tarifa előkészítéssel és dokumentációval.',
+      title: `H-tarifás fűtőklíma — ${varos} környéke`,
+      desc: '40%-kal alacsonyabb téli fűtési költség két külön helyiségben.'
+    }
+  ];
+  document.getElementById('baGrid').innerHTML = beforeAfterItems.map(item => `
+    <article class="ba-card glass">
+      <div class="ba-visual">
+        <div class="ba-half ba-before"><span class="ba-tag">Előtte</span><span>${item.before}</span></div>
+        <div class="ba-half ba-after"><span class="ba-tag">Utána ✓</span><span>${item.after}</span></div>
+      </div>
+      <div class="ba-body">
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      </div>
+    </article>
+  `).join('');
+
+  // Kiszállási körzetek (Prémium)
+  const surrounding = varos.toLowerCase() === 'budapest'
+    ? ['Budapest összes kerülete', 'Dunakeszi', 'Érd', 'Szigetszentmiklós', 'Gödöllő', 'Szentendre', 'Budaörs', 'Vecsés']
+    : [`${varos} belterület`, `${varos} 15 km-es körzete`, `${varos} 30 km-es körzete`, 'Környező agglomeráció', 'Családi házas övezetek', 'Irodák és üzlethelyiségek'];
+  document.getElementById('areaTags').innerHTML = surrounding
+    .map(a => `<span class="area-tag"><b>✓</b> Klímaszerelés ${a}</span>`).join('');
+
+  // Vélemények
+  const reviews = [
+    { name: 'Kovács Tamás', place: varos, text: `Gyorsan kijöttek felmérni, pontosan az előre kalkulált áron dolgoztak, és porszívóval minden port eltüntettek fúrás közben. Csak ajánlani tudom a(z) ${ceg} csapatát!` },
+    { name: 'Szabó Eszter', place: varos, text: 'Este adtam le az igényemet online, másnap délelőtt már hívtak is az időponttal. 3 óra alatt fent volt a két klíma, gyönyörűen elvezetve.' },
+    { name: 'Horváth Gergely', place: `${varos} környéke`, text: 'Éves klímatisztításra és H-tarifa előkészítésre hívtam őket. Korrekt, felkészült szakemberek, nem akartak felesleges dolgokat rábeszélni.' }
+  ];
+  document.getElementById('revGrid').innerHTML = reviews.map(r => `
+    <article class="rev-card glass">
+      <div>
+        <div class="rev-stars" aria-label="5 csillag">★★★★★</div>
+        <p>„${r.text}”</p>
+      </div>
+      <div class="rev-author">
+        <strong>${r.name}</strong>
+        <span>${r.place} · Hitelesített megrendelő</span>
+      </div>
+    </article>
+  `).join('');
+
+  const services = [
+    {
+      id: 'uj',
+      name: 'Új split klíma telepítése (készülékkel együtt)',
+      desc: 'Inverteres hűtő-fűtő klíma szállítása + teljes alapszerelés',
+      note: 'Tartalmazza az inverteres klímakészüléket, a 3 m-es alapszerelést, a faláttörést és a garanciális beüzemelést.',
+      min: 205000 + baseInstall,
+      max: 255000 + baseInstall,
+      sizeTitle: 'Helyiség mérete / teljesítményigény',
+      sizes: [
+        { label: '25–35 m² (2,5 kW)', mult: 1.0 },
+        { label: '35–45 m² (3,5 kW)', mult: 1.08 },
+        { label: '45–65 m² (5,0 kW)', mult: 1.38 },
+        { label: '2 szoba (Multi-split)', mult: 1.95 }
+      ]
+    },
+    {
+      id: 'hozott',
+      name: 'Hozott klíma szakszerű felszerelése',
+      desc: 'Meglévő új készülék telepítése 3 m csőhosszig, vákuumozással',
+      note: 'Tartalmazza a 3 méteres rézcsőpárt, a kondenzvíz-elvezetést, a faláttörést, a vákuumozást és a beüzemelést.',
+      min: baseInstall,
+      max: baseInstall + 15000,
+      sizeTitle: 'Készülék teljesítménye / darabszám',
+      sizes: [
+        { label: '1 db (2,5–3,5 kW)', mult: 1.0 },
+        { label: '1 db (5,0 kW)', mult: 1.18 },
+        { label: '2 db split klíma', mult: 1.9 },
+        { label: '3+ db split klíma', mult: 2.75 }
+      ]
+    },
+    {
+      id: 'tisztitas',
+      name: 'Klímatisztítás és fertőtlenítés',
+      desc: 'Beltéri és kültéri egység vegyszeres mosása, gombátlanítás',
+      note: 'Tartalmazza a burkolat és mókuskerék vegyszeres tisztítását, a hőcserélő fertőtlenítését és a működési próbát.',
+      min: 16000,
+      max: 22000,
+      sizeTitle: 'Tisztítandó beltéri egységek száma',
+      sizes: [
+        { label: '1 beltéri egység', mult: 1.0 },
+        { label: '2 beltéri egység', mult: 1.75 },
+        { label: '3 beltéri egység', mult: 2.45 },
+        { label: '4+ beltéri egység', mult: 3.1 }
+      ]
+    },
+    {
+      id: 'hiba',
+      name: 'Hibaelhárítás / H-tarifa előkészítés',
+      desc: 'Hűtőközeg ellenőrzés, szivárgáskeresés, javítás vagy H-tarifa papírozás',
+      note: 'Tartalmazza a kiszállást, a műszeres diagnosztikát és a javítási vagy H-tarifa dokumentációs tervet.',
+      min: 24000,
+      max: 42000,
+      sizeTitle: 'Feladat jellege',
+      sizes: [
+        { label: 'Hibafeltárás / javítás', mult: 1.0 },
+        { label: 'Hűtőközeg utántöltés', mult: 1.35 },
+        { label: 'H-tarifa előkészítés', mult: 1.25 }
+      ]
+    }
+  ];
+
+  function renderServicesOverview() {
+    const showCalcCta = pkgMode !== 'alap';
+    document.getElementById('srvOverview').innerHTML = services.map((s, i) => `
+      <article class="srv-ov-card glass">
+        <div>
+          <div class="srv-ov-top">
+            <h3 style="margin:0">${s.name}</h3>
+            <span class="srv-ov-price">${fmt(s.min)} Ft-tól</span>
+          </div>
+          <p>${s.desc}. ${s.note}</p>
+        </div>
+        ${showCalcCta ? `<button type="button" class="srv-ov-link" data-pick-srv="${i}">Irányár számítása erre →</button>` : ''}
+      </article>
+    `).join('');
+  }
+
+  document.getElementById('bService').innerHTML = services.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+  const walls = [
+    { label: 'Tégla / családi ház', add: 0 },
+    { label: 'Panellakás (vasbeton)', add: 10000 },
+    { label: 'Emeleti / magas kültéri', add: 18000 }
+  ];
+
+  const brandTiers = [
+    { label: 'Gazdaságos (pl. Midea / Aux)', add: 0 },
+    { label: 'Középkategória (pl. Gree / Fisher)', add: 25000 },
+    { label: 'Prémium japán (pl. Daikin / Mitsubishi)', add: 75000 }
+  ];
+
+  const state = { srvIdx: 0, sizeIdx: 0, wallIdx: 0, brandIdx: 1, day: '', slot: '' };
+
+  function calc() {
+    const s = services[state.srvIdx];
+    const sz = s.sizes[state.sizeIdx] || s.sizes[0];
+    const w = walls[state.wallIdx];
+    const wallAdd = s.id === 'tisztitas' ? 0 : w.add;
+    const brandAdd = (pkgMode === 'premium' && s.id === 'uj') ? brandTiers[state.brandIdx].add : 0;
+    const min = s.min * sz.mult + wallAdd + brandAdd;
+    const max = s.max * sz.mult + wallAdd + brandAdd;
+    return `${fmt(min)} – ${fmt(max)} Ft`;
+  }
+
+  function renderWizardStep1() {
+    const curSrv = services[state.srvIdx];
+    if (state.sizeIdx >= curSrv.sizes.length) state.sizeIdx = 0;
+
+    document.getElementById('srvList').innerHTML = services.map((s, i) => `
+      <button type="button" class="srv-btn${i === state.srvIdx ? ' is-sel' : ''}" data-s="${i}">
+        <strong>${s.name}</strong>
+        <span>${s.desc}</span>
+        <em>kb. ${fmt(s.min)} – ${fmt(s.max)} Ft</em>
+      </button>
+    `).join('');
+
+    document.getElementById('sizeLabel').textContent = curSrv.sizeTitle;
+    document.getElementById('sizeChips').innerHTML = curSrv.sizes.map((sz, i) =>
+      `<button type="button" class="chip${i === state.sizeIdx ? ' is-sel' : ''}" data-sz="${i}">${sz.label}</button>`
+    ).join('');
+
+    document.getElementById('wallChips').innerHTML = walls.map((w, i) =>
+      `<button type="button" class="chip${i === state.wallIdx ? ' is-sel' : ''}" data-w="${i}">${w.label}</button>`
+    ).join('');
+
+    const premBox = document.getElementById('premiumExtras');
+    premBox.hidden = !(pkgMode === 'premium' && curSrv.id === 'uj');
+    document.getElementById('brandChips').innerHTML = brandTiers.map((b, i) =>
+      `<button type="button" class="chip${i === state.brandIdx ? ' is-sel' : ''}" data-br="${i}">${b.label}</button>`
+    ).join('');
+
+    document.getElementById('livePrice').textContent = calc();
+    document.getElementById('priceNote').textContent = curSrv.note;
+  }
+
+  function buildOwnerBox(name, phone, summaryLine, timeLine) {
+    const premAutomations = pkgMode === 'premium'
+      ? `
+        <div class="sms-sim">✓ <b>1. Azonnali visszaigazoló SMS az ügyfélnek (${phone}):</b> „Tisztelt ${name}! Köszönjük megkeresését, a(z) ${ceg} rögzítette az igényét (${timeLine}). Hamarosan jelentkezünk!”</div>
+        <div class="sms-sim is-yearly">📅 <b>2. Ütemezett 11 hónapos karbantartás-emlékeztető:</b> A rendszer automatikusan értesíti ${name} ügyfelet jövőre a garanciális klímatisztításról közvetlen foglalólinkkel.</div>
+      `
+      : '';
+    return `
+      <div style="padding:1.2rem;border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,white);border:1px solid color-mix(in srgb,var(--accent) 28%,white)">
+        <h3 style="color:var(--accent);margin-bottom:.35rem">✓ Sikeres rögzítés!</h3>
+        <p style="margin:0;color:var(--ink)">Köszönjük, <b>${name}</b>! Rögzítettük az igényedet a(z) <b>${ceg}</b> részére. Kollégánk hamarosan keres a(z) <b>${phone}</b> számon.</p>
+      </div>
+      <div class="owner-box">
+        <div class="owner-top">
+          <span>⚡ Így kapod meg te azonnal a telefonodra (SMS / E-mail)</span>
+          <span style="color:#94a3b8;font-weight:500">0–24 automata értesítés</span>
+        </div>
+        <div class="note">
+          <small>Új klímás megrendelő · ${ceg}</small>
+          <b>${name} — ${phone}</b>
+          <span>${summaryLine}</span>
+          <em>${timeLine}</em>
+        </div>
+        ${premAutomations}
+        <div class="owner-close">
+          <p>Tetszik, ahogy működik? <b>7–10 munkanap alatt</b> élesítjük a saját domaineden, 50% fizetéssel csak kész átadáskor.</p>
+          <a href="${getActivateHref()}" class="btn">Kérem az élesítést</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function applySeason(sMode) {
+    seasonMode = sMode;
+    document.querySelectorAll('.s-mode-btn').forEach(b => b.classList.toggle('is-on', b.dataset.season === sMode));
+    const leadEl = document.getElementById('seasonLeadText');
+    const titleEl = document.getElementById('heroTitle');
+    const descEl = document.getElementById('heroDesc');
+
+    if (pkgMode !== 'premium') {
+      titleEl.textContent = `Megbízható klímaszerelés ${locIn}, rejtett költségek nélkül`;
+      descEl.textContent = `Lakossági és irodai split klímák szakszerű telepítése, tisztítása és karbantartása rövid határidővel ${locIn}.`;
+      return;
+    }
+
+    if (sMode === 'tavasz') {
+      leadEl.textContent = 'Tavaszi szezon-mód: Klímatisztítás 3–4 napon belül · Telepítés 1 héten belül';
+      titleEl.textContent = `Tavaszi klímatisztítás és előrelátó telepítés ${locIn}`;
+      descEl.textContent = `Készítsd fel klímádat a nyárra vegyszeres fertőtlenítéssel, vagy telepíttess új készüléket a nyári roham előtt.`;
+      state.srvIdx = 2;
+    } else if (sMode === 'osz') {
+      leadEl.textContent = 'Őszi fűtés-mód: H-tarifás fűtőklímák telepítése 5–8 napon belül';
+      titleEl.textContent = `Fűtés klímával és H-tarifa előkészítés ${locIn}`;
+      descEl.textContent = `Spórolj a téli fűtésszámlán A+++ energiaosztályú hőszivattyús klímával és teljes H-tarifa ügyintézéssel.`;
+      state.srvIdx = 0;
+    } else {
+      leadEl.textContent = 'Nyári csúcsszezon-mód: Telepítés 10–14 napon belül · Tisztítás 4 napon belül';
+      titleEl.textContent = `Megbízható klímaszerelés ${locIn}, rejtett költségek nélkül`;
+      descEl.textContent = `Lakossági és irodai split klímák szakszerű telepítése, tisztítása és karbantartása ${locIn} — átlátható előzetes irányárral.`;
+      state.srvIdx = 0;
+    }
+    renderWizardStep1();
+  }
+
+  function applyPackageMode(mode) {
+    pkgMode = mode;
+    document.querySelectorAll('.pkg-sw-btn').forEach(b => b.classList.toggle('is-on', b.dataset.pkgMode === mode));
+    document.getElementById('topActivateBtn').href = getActivateHref();
+
+    const url = new URL(location.href);
+    if (mode === 'ajanlott') url.searchParams.delete('csomag');
+    else url.searchParams.set('csomag', mode);
+    history.replaceState(null, '', url.toString());
+
+    const tierRank = { alap: 1, ajanlott: 2, premium: 3 };
+    const curRank = tierRank[mode];
+
+    document.querySelectorAll('[data-min-tier]').forEach(el => {
+      const req = tierRank[el.dataset.minTier] || 1;
+      el.hidden = curRank < req;
+    });
+
+    const isBasic = mode === 'alap';
+    document.getElementById('seasonBar').hidden = mode !== 'premium';
+    document.getElementById('heroGrid').classList.toggle('is-single', isBasic);
+    document.getElementById('basicModeBox').hidden = !isBasic;
+    document.getElementById('wizardModeBox').hidden = isBasic;
+
+    if (isBasic) {
+      document.getElementById('navCalcLink').textContent = 'Ajánlatkérés';
+      document.getElementById('navCtaBtn').textContent = tel || 'Visszahívás kérése';
+      document.getElementById('heroMainCta').textContent = 'Ingyenes visszahívás kérése';
+      document.getElementById('wizSectionTitle').textContent = 'Kérj visszahívást vagy helyszíni felmérést';
+      document.getElementById('wizSectionSub').textContent = 'Add meg az elérhetőségedet, és munkatársunk hamarosan keres a részletekkel.';
+    } else {
+      document.getElementById('navCalcLink').textContent = 'Irányár-kalkulátor';
+      document.getElementById('navCtaBtn').textContent = 'Időpontfoglalás';
+      document.getElementById('heroMainCta').textContent = 'Irányár számítása és időpontfoglalás';
+      document.getElementById('wizSectionTitle').textContent = mode === 'premium'
+        ? 'Prémium irányár-kalkulátor és elsőbbségi időpontfoglalás'
+        : 'Online irányár-kalkulátor és időpontfoglalás';
+      document.getElementById('wizSectionSub').textContent = 'Válaszd ki a paramétereket, és azonnal látod a becsült költséget.';
+      renderWizardStep1();
+    }
+
+    renderServicesOverview();
+    applySeason(seasonMode);
+  }
+
+  document.querySelectorAll('.pkg-sw-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyPackageMode(btn.dataset.pkgMode));
+  });
+
+  document.querySelectorAll('.s-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => applySeason(btn.dataset.season));
+  });
+
+  document.getElementById('srvOverview').addEventListener('click', e => {
+    const btn = e.target.closest('[data-pick-srv]');
+    if (!btn) return;
+    state.srvIdx = +btn.dataset.pickSrv;
+    state.sizeIdx = 0;
+    goStep(1);
+    renderWizardStep1();
+    document.getElementById('foglalo').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('basicForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const srv = document.getElementById('bService').value;
+    const name = document.getElementById('bName').value.trim();
+    const phone = document.getElementById('bPhone').value.trim();
+    const note = document.getElementById('bNote').value.trim();
+    const err = document.getElementById('basicErr');
+
+    if (name.length < 2 || phone.replace(/\D/g, '').length < 7) {
+      err.textContent = 'Kérjük, add meg a neved és egy érvényes telefonszámot!';
+      return;
+    }
+    err.textContent = '';
+    document.getElementById('basicForm').hidden = true;
+    const done = document.getElementById('basicDone');
+    done.hidden = false;
+    done.innerHTML = buildOwnerBox(name, phone, `Igény: ${srv}`, note ? `Megjegyzés: ${note}` : 'Visszahívást kér');
+  });
+
+  document.getElementById('srvList').addEventListener('click', e => {
+    const b = e.target.closest('[data-s]');
+    if (!b) return;
+    state.srvIdx = +b.dataset.s;
+    state.sizeIdx = 0;
+    renderWizardStep1();
+  });
+  document.getElementById('sizeChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-sz]');
+    if (!b) return;
+    state.sizeIdx = +b.dataset.sz;
+    renderWizardStep1();
+  });
+  document.getElementById('wallChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-w]');
+    if (!b) return;
+    state.wallIdx = +b.dataset.w;
+    renderWizardStep1();
+  });
+  document.getElementById('brandChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-br]');
+    if (!b) return;
+    state.brandIdx = +b.dataset.br;
+    renderWizardStep1();
+  });
+
+  function initDates() {
+    const names = ['Vasárnap', 'Hétfő', 'Kedd', 'Szerda', 'Csütörtök', 'Péntek', 'Szombat'];
+    const d = new Date();
+    const days = [];
+    while (days.length < 5) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const main = days.length === 0 ? 'Holnap' : names[d.getDay()];
+      days.push({ sub: `${mm}.${dd}.`, main, full: `${mm}.${dd}. (${main})` });
+    }
+    state.day = days[0].full;
+
+    document.getElementById('dayList').innerHTML = days.map((x, i) => `
+      <button type="button" class="day-card${i === 0 ? ' is-sel' : ''}" data-day="${x.full}">
+        <small>${x.sub}</small>
+        <strong>${x.main}</strong>
+      </button>
+    `).join('');
+
+    const slots = ['Délelőtt (08:00 – 12:00)', 'Délután (12:00 – 16:00)', 'Munkaidő után (16:00 – 18:30)', 'Csak telefonos visszahívást kérek'];
+    state.slot = slots[0];
+    document.getElementById('slotList').innerHTML = slots.map((s, i) => `
+      <button type="button" class="slot-card${i === 0 ? ' is-sel' : ''}" data-slot="${s}">${s}</button>
+    `).join('');
+  }
+
+  document.getElementById('dayList').addEventListener('click', e => {
+    const b = e.target.closest('[data-day]');
+    if (!b) return;
+    state.day = b.dataset.day;
+    document.querySelectorAll('.day-card').forEach(x => x.classList.toggle('is-sel', x === b));
+  });
+  document.getElementById('slotList').addEventListener('click', e => {
+    const b = e.target.closest('[data-slot]');
+    if (!b) return;
+    state.slot = b.dataset.slot;
+    document.querySelectorAll('.slot-card').forEach(x => x.classList.toggle('is-sel', x === b));
+  });
+
+  function goStep(n) {
+    ['pane1', 'pane2', 'pane3', 'paneDone'].forEach((id, idx) => {
+      document.getElementById(id).hidden = (idx + 1) !== n;
+    });
+    ['stepTab1', 'stepTab2', 'stepTab3'].forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.classList.toggle('is-active', idx + 1 === n);
+      el.classList.toggle('is-done', idx + 1 < n);
+    });
+  }
+
+  document.getElementById('nextTo2').addEventListener('click', () => { goStep(2); document.getElementById('foglalo').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  document.getElementById('prevTo1').addEventListener('click', () => goStep(1));
+  document.getElementById('nextTo3').addEventListener('click', () => {
+    const s = services[state.srvIdx];
+    const sz = s.sizes[state.sizeIdx];
+    document.getElementById('recapStrip').innerHTML = `
+      <div><span>Munka:</span> <b>${s.name} (${sz.label})</b></div>
+      <div><span>Irányár:</span> <b>${calc()}</b></div>
+      <div><span>Időpont:</span> <b>${state.day}, ${state.slot}</b></div>
+    `;
+    goStep(3);
+  });
+  document.getElementById('prevTo2').addEventListener('click', () => goStep(2));
+
+  document.getElementById('leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const note = document.getElementById('fNote').value.trim();
+    const err = document.getElementById('formErr');
+
+    if (name.length < 2 || phone.replace(/\D/g, '').length < 7) {
+      err.textContent = 'Kérjük, add meg a neved és egy érvényes telefonszámot!';
+      return;
+    }
+    err.textContent = '';
+
+    const s = services[state.srvIdx];
+    const sz = s.sizes[state.sizeIdx];
+    const w = walls[state.wallIdx];
+    const brandTxt = (pkgMode === 'premium' && s.id === 'uj') ? ` · ${brandTiers[state.brandIdx].label}` : '';
+    const summaryLine = `${s.name} · ${sz.label} · ${w.label}${brandTxt} · Irányár: ${calc()}`;
+    const timeLine = `Kért időpont: ${state.day}, ${state.slot}${note ? ' · Megjegyzés: ' + note : ''}`;
+
+    const doneBox = document.getElementById('paneDone');
+    doneBox.innerHTML = buildOwnerBox(name, phone, summaryLine, timeLine) +
+      `<div style="margin-top:1rem;text-align:center"><button type="button" class="btn btn-ghost btn-small" id="restartBtn">Új kalkuláció kipróbálása</button></div>`;
+    document.getElementById('restartBtn').addEventListener('click', () => goStep(1));
+    goStep(4);
+  });
+
+  initDates();
+  applyPackageMode(pkgMode);
+})();
+</script>
+</body>
+</html>

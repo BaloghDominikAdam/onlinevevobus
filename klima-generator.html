@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klímaszerelő Minta-Generátor | OnlineVevő</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .g-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:1.5rem;align-items:start}
+  .swatches{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+  .sw{width:34px;height:34px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .15s}
+  .sw:hover{transform:scale(1.08)}
+  .sw.is-act{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.08)}
+  .pitch-area{width:100%;font:500 .87rem/1.55 var(--body);padding:.9rem;border-radius:12px;border:1px solid var(--line);background:#f8fafc;color:var(--ink);resize:vertical}
+  .btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.65rem}
+  .crm-list{display:grid;gap:.65rem;margin-top:1rem}
+  .crm-item{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.85rem 1rem;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .crm-info strong{display:block;font:700 .95rem var(--head)}
+  .crm-info small{color:var(--muted);font-size:.82rem}
+  .crm-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+  .status-pill{font:700 .76rem var(--head);padding:.35em .75em;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);cursor:pointer}
+  .status-pill[data-st="Érdeklődik"]{background:#fff3d6;color:#b87400;border-color:#fde68a}
+  .status-pill[data-st="Hívás egyeztetve"]{background:#d9f7ea;color:#0a8f62;border-color:#a7f3d0}
+  @media (max-width:860px){.g-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar glass">
+    <a href="index.html" class="logo">Online<span>Vevő</span> <small style="font-size:.75rem;color:var(--muted);font-weight:600">· Klíma Minta-Generátor</small></a>
+    <a href="index.html" class="btn btn-ghost btn-small">← Vissza a főoldalra</a>
+  </div>
+</header>
+
+<main class="sec">
+  <div class="wrap">
+    <h1>Klímaszerelő élő minta generátor</h1>
+    <p class="sub">Állítsd be a kiszemelt klímás cég adatait és a célzott csomagszintet, majd 1 kattintással másold ki a linket és a megkereső üzenetet.</p>
+
+    <div class="g-grid">
+      <div class="card glass">
+        <h3>1. Célvállalkozás és csomag beállítása</h3>
+        <div style="display:grid;gap:.95rem;margin-top:.85rem">
+          <label>Klímás cég neve
+            <input type="text" id="inCeg" value="HidegMester Klíma Kft." placeholder="Pl. PolárKlíma Szerviz">
+          </label>
+          <label>Város / Fő működési körzet
+            <input type="text" id="inVaros" value="Budapest" placeholder="Pl. Győr, Szeged, Debrecen">
+          </label>
+          <label>Melyik csomag felületével nyíljon meg a minta?
+            <select id="inCsomag">
+              <option value="ajanlott" selected>Ajánlott — 229 000 Ft + 14 900 Ft/hó (Teljes oldal + 3 lépéses kalkulátor)</option>
+              <option value="premium">Prémium — 349 000 Ft + 24 900 Ft/hó (Portál + 11 hó emlékeztető + offline QR csomag)</option>
+              <option value="alap">Alap — 149 000 Ft + 9 900 Ft/hó (Tömör 1 oldalas bemutatkozó + visszahívás-kérő)</option>
+            </select>
+          </label>
+          <label>Cég telefonszáma (opcionális — fejlécbe kerül)
+            <input type="text" id="inTel" placeholder="+36 30 123 4567">
+          </label>
+          <label>Alapszerelési irányár (hozott klíma esetén)
+            <select id="inAlap">
+              <option value="75000">75 000 – 90 000 Ft (vidéki / kedvezőbb ár)</option>
+              <option value="80000" selected>80 000 – 95 000 Ft (normál országos átlag)</option>
+              <option value="90000">90 000 – 105 000 Ft (budapesti / kiemelt ár)</option>
+            </select>
+          </label>
+          <div>
+            <span style="display:block;font-weight:600;font-size:.95rem;margin-bottom:.45rem">Márkaszín (igazítsd a logójukhoz)</span>
+            <div class="swatches" id="swatchRow">
+              <button type="button" class="sw is-act" data-c="#2f54eb" style="background:#2f54eb" title="Kobaltkék"></button>
+              <button type="button" class="sw" data-c="#0284c7" style="background:#0284c7" title="Jégkék"></button>
+              <button type="button" class="sw" data-c="#0a8f62" style="background:#0a8f62" title="Eco zöld"></button>
+              <button type="button" class="sw" data-c="#dc2626" style="background:#dc2626" title="Piros"></button>
+              <button type="button" class="sw" data-c="#0f172a" style="background:#0f172a" title="Antracit"></button>
+              <input type="color" id="inColor" value="#2f54eb" style="width:42px;height:34px;padding:2px;border-radius:8px;cursor:pointer" title="Egyedi szín">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:1.25rem">
+        <div class="card glass">
+          <h3>2. Elkészült demó link és megkereső üzenet</h3>
+          <label style="margin-top:.65rem">Személyre szabott URL
+            <input type="text" id="outUrl" readonly>
+          </label>
+          <div class="btn-row">
+            <a href="#" target="_blank" rel="noopener" id="openBtn" class="btn btn-small">Élő minta megnyitása ↗</a>
+            <button type="button" id="copyUrl" class="btn btn-ghost btn-small">Link másolása</button>
+            <button type="button" id="saveProspect" class="btn btn-ghost btn-small">+ Mentés a listába</button>
+          </div>
+
+          <label style="margin-top:1.1rem">Üzenet sablon típusa
+            <select id="pitchType">
+              <option value="email">Hivatalos e-mail / weboldal kapcsolatfelvételi űrlap</option>
+              <option value="short">Rövid Facebook / Viber / SMS üzenet</option>
+            </select>
+          </label>
+
+          <label style="margin-top:.85rem">Kész szöveg (szabadon szerkeszthető küldés előtt)
+            <textarea id="outPitch" class="pitch-area" rows="11"></textarea>
+          </label>
+          <div class="btn-row">
+            <button type="button" id="copyPitch" class="btn btn-small">Teljes üzenet másolása</button>
+            <span id="toast" style="font-size:.86rem;font-weight:700;color:var(--accent);align-self:center"></span>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+            <h3 style="margin:0">Kiküldött klímás cégek (<span id="crmCount">0</span>)</h3>
+            <button type="button" id="clearCrm" class="btn btn-ghost btn-small" style="padding:.3em .7em;font-size:.8rem">Lista ürítése</button>
+          </div>
+          <div class="crm-list" id="crmList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const KEY = 'onlinevevo_klima_prospects_v1';
+  const STATUSES = ['Kiküldve', 'Érdeklődik', 'Hívás egyeztetve'];
+  let brandCol = '#2f54eb';
+
+  function cityIn(c) {
+    const m = {
+      'budapest':'Budapesten','debrecen':'Debrecenben','szeged':'Szegeden','miskolc':'Miskolcon',
+      'pécs':'Pécsen','győr':'Győrben','nyíregyháza':'Nyíregyházán','kecskemét':'Kecskeméten',
+      'székesfehérvár':'Székesfehérváron','szombathely':'Szombathelyen','szolnok':'Szolnokon',
+      'érd':'Érden','tatabánya':'Tatabányán','sopron':'Sopronban','kaposvár':'Kaposváron',
+      'veszprém':'Veszprémben','békéscsaba':'Békéscsabán','zalaegerszeg':'Zalaegerszegen',
+      'eger':'Egerben','nagykanizsa':'Nagykanizsán','dunaújváros':'Dunaújvárosban',
+      'dunakeszi':'Dunakeszin','szigetszentmiklós':'Szigetszentmiklóson','gödöllő':'Gödöllőn',
+      'szentendre':'Szentendrén','vác':'Vácon'
+    };
+    return m[c.toLowerCase()] || `${c} területén`;
+  }
+
+  function generate() {
+    const ceg = document.getElementById('inCeg').value.trim() || 'HidegMester Klíma Kft.';
+    const varos = document.getElementById('inVaros').value.trim() || 'Budapest';
+    const csomag = document.getElementById('inCsomag').value;
+    const tel = document.getElementById('inTel').value.trim();
+    const alap = document.getElementById('inAlap').value;
+    const type = document.getElementById('pitchType').value;
+
+    const u = new URL('klima-minta.html', location.href);
+    u.searchParams.set('ceg', ceg);
+    u.searchParams.set('varos', varos);
+    if (csomag !== 'ajanlott') u.searchParams.set('csomag', csomag);
+    if (tel) u.searchParams.set('tel', tel);
+    if (brandCol !== '#2f54eb') u.searchParams.set('szin', brandCol);
+    if (alap !== '80000') u.searchParams.set('alap', alap);
+
+    const url = u.toString();
+    document.getElementById('outUrl').value = url;
+    document.getElementById('openBtn').href = url;
+
+    const loc = cityIn(varos);
+    if (type === 'short') {
+      document.getElementById('outPitch').value =
+`Szia! Láttam a(z) ${ceg} oldalát ${loc}, és összeraktam nektek egy kész, élő mintát arról, hogyan tudtok klímatelepítési és tisztítási megrendeléseket behúzni akkor is, amikor épp létrán vagy szerelés közben nem tudjátok felvenni a telefont:
+
+${url}
+
+Az oldal tetején mindhárom csomagszintet végig tudjátok kattintani, a kalkulátor végén pedig azt is mutatja, milyen kész adatlapot kaptok azonnal a telefonotokra minden érdeklődőről.`;
+    } else {
+      document.getElementById('outPitch').value =
+`Tárgy: Élő weboldal- és kalkulátorminta a(z) ${ceg} részére — havi 5–15 plusz klímaszerelés telefonálgatás nélkül
+
+Tisztelt ${ceg}!
+
+Láttam a vállalkozásotokat ${loc}, és készítettem nektek egy működő élő mintát arról, hogyan tudjátok automatikusan befogni azokat az érdeklődőket, akik akkor keresnek titeket, amikor épp telepítés vagy karbantartás közben nem tudjátok felvenni a telefont.
+
+Itt tudjátok megnézni a saját nevetekre szabva (teljes bemutatkozó oldal + kW-alapú irányár-kalkulátor és 0–24 időpontfoglaló):
+${url}
+
+A kalkulátor végén az is látszik, milyen kész adatlapot kaptok azonnal SMS-ben / e-mailben minden érdeklődőről (név, telefonszám, szobaméret/kW, falazat típusa, kalkulált irányár és kért időpont), így már csak vissza kell igazolni.
+
+Ha nyitottak vagytok rá, szívesen átbeszéljük egy 10 perces hívásban, hogyan tudjuk 7 munkanap alatt élesíteni nektek (50% fizetéssel csak a kész rendszer átadásakor).
+
+Üdvözlettel,
+Dominik | OnlineVevő`;
+    }
+  }
+
+  function showToast(txt) {
+    const el = document.getElementById('toast');
+    el.textContent = txt;
+    setTimeout(() => { if (el.textContent === txt) el.textContent = ''; }, 2400);
+  }
+
+  ['inCeg', 'inVaros', 'inCsomag', 'inTel', 'inAlap', 'pitchType'].forEach(id => {
+    document.getElementById(id).addEventListener('input', generate);
+    document.getElementById(id).addEventListener('change', generate);
+  });
+
+  document.getElementById('swatchRow').addEventListener('click', e => {
+    const sw = e.target.closest('.sw');
+    if (!sw) return;
+    brandCol = sw.dataset.c;
+    document.getElementById('inColor').value = brandCol;
+    document.querySelectorAll('.sw').forEach(s => s.classList.toggle('is-act', s === sw));
+    generate();
+  });
+
+  document.getElementById('inColor').addEventListener('input', e => {
+    brandCol = e.target.value;
+    document.querySelectorAll('.sw').forEach(s => s.classList.remove('is-act'));
+    generate();
+  });
+
+  document.getElementById('copyUrl').addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('outUrl').value);
+    showToast('✓ Demó link másolva!');
+  });
+
+  document.getElementById('copyPitch').addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('outPitch').value);
+    showToast('✓ Megkereső üzenet másolva!');
+  });
+
+  function getList() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+  }
+
+  function renderCrm() {
+    const items = getList();
+    document.getElementById('crmCount').textContent = items.length;
+    const box = document.getElementById('crmList');
+    if (!items.length) {
+      box.innerHTML = '<p style="color:var(--muted);font-size:.88rem;margin:0">Még nincs mentett klímás cég. Kattints a „+ Mentés a listába” gombra!</p>';
+      return;
+    }
+    box.innerHTML = items.map((it, i) => `
+      <div class="crm-item">
+        <div class="crm-info">
+          <strong>${it.ceg} (${it.varos})</strong>
+          <small>${it.pkgLabel || 'Ajánlott (229e)'} · ${it.date}</small>
+        </div>
+        <div class="crm-actions">
+          <button type="button" class="status-pill" data-st="${it.status}" data-idx="${i}" title="Kattints a státusz váltásához">${it.status}</button>
+          <a href="${it.url}" target="_blank" rel="noopener" class="btn btn-ghost btn-small" style="padding:.32em .65em;font-size:.78rem">Minta ↗</a>
+          <button type="button" class="btn btn-small" data-cp="${i}" style="padding:.32em .65em;font-size:.78rem">Üzenet</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('saveProspect').addEventListener('click', () => {
+    const pkgMap = { alap: 'Alap (149e)', ajanlott: 'Ajánlott (229e)', premium: 'Prémium (349e)' };
+    const list = getList();
+    list.unshift({
+      ceg: document.getElementById('inCeg').value.trim() || 'HidegMester Klíma Kft.',
+      varos: document.getElementById('inVaros').value.trim() || 'Budapest',
+      pkgLabel: pkgMap[document.getElementById('inCsomag').value],
+      url: document.getElementById('outUrl').value,
+      pitch: document.getElementById('outPitch').value,
+      status: 'Kiküldve',
+      date: new Date().toLocaleDateString('hu-HU')
+    });
+    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 50)));
+    renderCrm();
+    showToast('✓ Hozzáadva a listához!');
+  });
+
+  document.getElementById('crmList').addEventListener('click', e => {
+    const stBtn = e.target.closest('[data-idx]');
+    if (stBtn) {
+      const list = getList();
+      const idx = +stBtn.dataset.idx;
+      const next = STATUSES[(STATUSES.indexOf(list[idx].status) + 1) % STATUSES.length];
+      list[idx].status = next;
+      localStorage.setItem(KEY, JSON.stringify(list));
+      renderCrm();
+      return;
+    }
+    const cpBtn = e.target.closest('[data-cp]');
+    if (cpBtn) {
+      const item = getList()[+cpBtn.dataset.cp];
+      if (item) {
+        navigator.clipboard.writeText(item.pitch);
+        showToast(`✓ ${item.ceg} üzenete másolva!`);
+      }
+    }
+  });
+
+  document.getElementById('clearCrm').addEventListener('click', () => {
+    localStorage.removeItem(KEY);
+    renderCrm();
+  });
+
+  generate();
+  renderCrm();
+})();
+</script>
+</body>
+</html>

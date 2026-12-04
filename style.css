@@ -270,9 +270,9 @@ footer{border-top:1px solid var(--line);padding:1.6rem 0;font-size:.95rem;color:
 
 @media (min-width:901px){
   /* Előnyök: hullámzó, nem egy vonalban lévő eltolás */
-  #elonyok .grid3 .card:nth-child(1){--ox:-10px;--oy:0px;--rot:-.35deg}
-  #elonyok .grid3 .card:nth-child(2){--ox:0px;--oy:34px;--rot:.3deg}
-  #elonyok .grid3 .card:nth-child(3){--ox:12px;--oy:-16px;--rot:-.25deg}
+  #elonyok .grid3 .card:nth-child(1){--ox:0px;--oy:0px;--rot:-.35deg}
+  #elonyok .grid3 .card:nth-child(2){--ox:0px;--oy:0px;--rot:.3deg}
+  #elonyok .grid3 .card:nth-child(3){--ox:0px;--oy:0px;--rot:-.25deg}
 
   /* Kalkulátor: kissé eltolt befoglaló és kiemelkedő eredménykártya */
   #problema .calc{--ox:-12px}

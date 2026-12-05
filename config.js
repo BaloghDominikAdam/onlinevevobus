@@ -1,7 +1,7 @@
 // KÖZPONTI KONFIGURÁCIÓ – az árak, csomagok, funkciók, GYIK és demóadatok itt módosíthatók.
 window.CONFIG = {
   BRAND: "OnlineVevő",
-  FORM_WEBHOOK_URL: "", // ← ide jön a webhook / API végpont. Üresen szimulált beküldés fut.
+  FORM_WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyamfxH4uZ7I-e_MRo28RVmeaD8ETZ2RtSQDg08yCD-3X_Hj4I6hvdFEssm1l3_Fz21/exec", // ← ide jön a webhook / API végpont. Üresen szimulált beküldés fut.
   PRIORITY_PRICE: 229000, // a veszteség-kalkulátor megtérülési számításához
   packages: [
     {

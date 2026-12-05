@@ -289,7 +289,11 @@ form.addEventListener('submit', async e => {
   submitBtn.disabled = true; submitBtn.classList.add('loading'); submitBtn.textContent = 'Küldés folyamatban…';
   try {
     if (C.FORM_WEBHOOK_URL) {
-      const res = await fetch(C.FORM_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch(C.FORM_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
       if (!res.ok) throw new Error('HTTP ' + res.status);
     } else { console.info('FORM_WEBHOOK_URL nincs beállítva, szimulált beküldés:', payload); await new Promise(r => setTimeout(r, 900)); }
     window.__hero3dState.formProgress = 1;
